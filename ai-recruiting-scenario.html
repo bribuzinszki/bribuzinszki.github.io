@@ -9,11 +9,11 @@
 		<title>AI in Recruiting: Same Tool, Two Countries · Brigitta Buzinszki</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Branching scenario: take an AI recruiting tool from São Paulo to Stuttgart. Does it make sense? Is it legal?" />
+		<meta name="description" content="Branching scenario: take an AI recruiting tool from São Paulo to Stuttgart. Does it actually work for us? Is it legal?" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Brigitta Buzinszki" />
 		<meta property="og:title" content="AI in Recruiting: Same Tool, Two Countries · Brigitta Buzinszki" />
-		<meta property="og:description" content="Branching scenario: take an AI recruiting tool from São Paulo to Stuttgart. Does it make sense? Is it legal?" />
+		<meta property="og:description" content="Branching scenario: take an AI recruiting tool from São Paulo to Stuttgart. Does it actually work for us? Is it legal?" />
 		<meta property="og:url" content="https://bribuzinszki.github.io/ai-recruiting-scenario.html" />
 		<meta property="og:image" content="https://bribuzinszki.github.io/images/og-image.png?v=2" />
 		<meta property="og:image:width" content="1200" />
@@ -82,6 +82,7 @@
 							<li>
 								<a href="index.html#frameworks">Field-Tested Frameworks</a>
 								<ul>
+									<li><a href="how-i-build.html">How I Build in Startups</a></li>
 									<li><a href="framework-sme-feedback.html">SME Feedback Framework</a></li>
 									<li><a href="framework-sme-replies.html">How I Get SMEs to Reply</a></li>
 								</ul>
@@ -93,7 +94,7 @@
 					<div id="main" role="main">
 						<div class="inner">
 							<h1>AI in Recruiting: Same Tool, Two Countries</h1>
-							<p>A branching scenario about bringing AI into hiring. You play Luana, Head of Talent at a Brazilian fintech that takes its AI recruiting tool to Stuttgart, from a lightly regulated market into a highly regulated one. Every feature of the tool has to clear two levels: <b>does it make sense?</b> and <b>is it legal?</b> It takes about 20 minutes. Short on time? Jump to the <a href="#design-notes">designer’s notes</a>.</p>
+							<p>A branching scenario about bringing AI into hiring. You play Luana, Head of Talent at a Brazilian fintech that takes its AI recruiting tool to Stuttgart, from a lightly regulated market into a highly regulated one. Every feature of the tool has to clear two levels: <b>does it actually work for us?</b> and <b>is it legal?</b> It takes about 20 minutes. Short on time? Jump to the <a href="#design-notes">designer’s notes</a>.</p>
 							<p><b>After this scenario you can:</b></p>
 							<ul>
 								<li>judge whether an AI recruiting feature pays off before asking whether it’s legal,</li>
@@ -690,7 +691,7 @@
       "title": "Same tool, two countries",
       "lead": "Sabiá, a fintech from São Paulo, has bought Neckar Payments in Stuttgart and wants to hire there with the AI recruiting tool it uses at home. You are <b>Luana, Head of Talent</b>. Before the tool crosses the ocean, every feature has to answer two questions:",
       "levels": [
-        { "name": "Level 1", "q": "Does it make sense?" },
+        { "name": "Level 1", "q": "Does it actually work for us?" },
         { "name": "Level 2", "q": "Is it legal?" }
       ],
       "note": "Fictional story and numbers · legal status 16 November 2026 · not legal advice",
@@ -730,13 +731,13 @@
     "l1card": {
       "when": "Tuesday · video call with Stuttgart",
       "level": "Level 1",
-      "q": "Does it make sense?",
+      "q": "Does it actually work for us?",
       "text": "Four features, one question each: does it make hiring better, or only faster on the dashboard? Watch the meters as you decide.",
       "listTitle": "Features to check",
       "start": "Start Level 1"
     },
     "l1intro": {
-      "eyebrow": "Level 1 · Does it make sense? · Tuesday, video call",
+      "eyebrow": "Level 1 · Does it actually work for us? · Tuesday, video call",
       "title": "What does it actually get us?",
       "story": [
         { "who": "jonas", "t": "We take 35 days, without AI, and our people stay. What does ZapTalento actually get us?" }
@@ -860,7 +861,7 @@
       },
       "takeawaysTitle": "Five things to take with you",
       "takeaways": [
-        "<b>Ask “Does it make sense?” before “Is it legal?”, and again after.</b> A legal duty is a cost too.",
+        "<b>Ask “Does it actually work for us?” before “Is it legal?”, and again after.</b> A legal duty is a cost too.",
         "<b>Days to offer is not days to a good hire.</b> ZapTalento as it is: 9 and 58. Your setup: {dto} and {dgh}.",
         "<b>Why the rules exist:</b> emotion scores move with glasses and bookshelves; transcription fails accents and stutters, so a person must decide; rankings repeat yesterday's hiring at scale; fields that say nothing about the job invite bias.",
         "<b>Your face and voice are biometric data, in both countries.</b> In the EU, inferring emotions from them at work is banned, and recruiting counts as work. In Brazil, they are sensitive data.",
@@ -868,7 +869,7 @@
       ],
       "checklistTitle": "Checklist: before you take an AI recruiting tool to Germany",
       "checklist": [
-        { "t": "Part 1 · Does it make sense?", "items": [
+        { "t": "Part 1 · Does it actually work for us?", "items": [
           "What does each feature save, and for which roles? Volume decides.",
           "Ask the vendor what each score really measures, and for evidence that it predicts performance in the job.",
           "How many good candidates does it lose? Check a sample of rejections by hand.",
@@ -908,7 +909,7 @@
       "title": "Video interview scoring",
       "what": "Candidates record answers on video. ZapTalento scores “enthusiasm” and “confidence” and ranks candidates by them.",
       "data": { "label": "Data card · São Paulo, last year · fictional", "items": ["2,400 video interviews.", "1 in 4 candidates gave up at the recording step.", "Recruiters rewatched 70% of the top-scored videos anyway.", "“Enthusiasm” score vs. 6-month performance rating: no link."] },
-      "task": "Does the scoring make sense for Stuttgart?",
+      "task": "Does the scoring work for Stuttgart?",
       "log": "Video scoring",
       "options": [
         { "id": "keep", "text": "Keep it: the scores rank candidates for us", "board": "Kept", "verdict": "missed", "fb": "The score doesn't predict performance, a quarter of candidates leave at this step, and recruiters rewatch anyway. Fast to an offer, not to a good hire.", "delta": [-6, 5] },
@@ -925,7 +926,7 @@
       "storyAfter": [
         { "who": "jonas", "t": "One of those three is Malik, a backend developer. He stutters, and in the bot's transcript of his answers, half the words were missing." }
       ],
-      "task": "Does the voice interview make sense for Stuttgart?",
+      "task": "Does the voice interview work for Stuttgart?",
       "log": "Voice interview",
       "options": [
         { "id": "asis", "text": "Keep it as it is: voice answers, keyword and “confidence” scores, automatic knockout", "board": "As it is", "verdict": "missed", "fb": "The knockout threw out 3 strong engineers in a pool of 40. With so few applicants, every false “no” reopens the search.", "delta": [-12, 6] },
@@ -939,7 +940,7 @@
       "title": "CV ranking",
       "what": "ZapTalento parses CVs and ranks them against the job ad. Below a score of 50, an automatic rejection.",
       "data": { "label": "Data card · fictional", "items": ["São Paulo support roles: 3,000 CVs a month; recruiters read the top 10%.", "Stuttgart: about 400 support applicants for the hiring wave, about 40 per engineering role.", "Reading 40 CVs takes a recruiter about a day."] },
-      "task": "Does the CV ranking make sense for Stuttgart?",
+      "task": "Does the CV ranking work for Stuttgart?",
       "log": "CV ranking",
       "options": [
         { "id": "all", "text": "Keep it for all roles, with automatic rejection below 50", "board": "All roles", "verdict": "missed", "fb": "For 40 engineers a recruiter reads every CV in a day; an automatic “no” saves hours and risks the best candidate.", "delta": [-8, 4] },
@@ -953,7 +954,7 @@
       "title": "Profile fields and culture fit score",
       "what": "The application form asks for a photo, date of birth and marital status. ZapTalento scans public social media for a “culture fit” score.",
       "data": { "label": "Data card · fictional", "items": ["No study links the culture fit score to performance; the vendor calls it “indicative”.", "18% of candidates stop at the photo and date-of-birth step."] },
-      "task": "Do the profile fields and the score make sense for Stuttgart?",
+      "task": "Do the profile fields and the score work for Stuttgart?",
       "log": "Profile and culture fit",
       "options": [
         { "id": "both", "text": "Keep both", "board": "Kept", "verdict": "missed", "fb": "Neither tells you who can do the job, and both cost you candidates.", "delta": [0, 3] },
@@ -2027,7 +2028,7 @@
 								<p>In Brazil, many recruiting teams use AI that would be a problem in Germany: video interviews scored for “enthusiasm”, WhatsApp voice interviews that knock candidates out by keyword, automatic rejections, profiling. The usual training lists the rules country by country. It skips two questions that come first: does the tool actually make hiring better, and why do the rules exist at all?</p>
 								<h3>Why this format</h3>
 								<ul>
-									<li><b>Two levels.</b> Every feature has to pass “Does it make sense?” before “Is it legal?”, and the sums are checked again after Level 2, because a legal duty is a cost too.</li>
+									<li><b>Two levels.</b> Every feature has to pass “Does it actually work for us?” before “Is it legal?”, and the sums are checked again after Level 2, because a legal duty is a cost too.</li>
 									<li><b>A meter that tells the truth.</b> “Days to offer” is what the dashboard shows; “Days to a good hire” only appears after Level 1. The gap between them answers the “AI means faster hiring” myth through play rather than a lecture.</li>
 									<li><b>Look under the label.</b> In the vendor call, learners choose three of six questions. The right ones reveal that a “confidence” score is emotion recognition.</li>
 									<li><b>Oversight as a task.</b> Learners review three rejected applicants themselves, and one of the rejections is fair. Oversight means checking, not overruling by reflex.</li>
@@ -2037,9 +2038,9 @@
 								<h3>Where it fits: the learning program</h3>
 								<p>The scenario is the first step of a short program for a company that is taking its recruiting into a new country. It builds awareness. The decisions are made in the workshop that follows.</p>
 								<ol>
-									<li><b>The scenario: awareness</b> (self-paced, about 20 minutes). For everyone in recruiting and HR who chooses, runs or reviews AI tools. Learners leave with the two questions to ask about any feature, “Does it make sense?” and “Is it legal?”, and a sense of where the new country’s rules differ from home. In a real rollout, their confidence ratings show the workshop team where the group was most sure and most wrong.</li>
+									<li><b>The scenario: awareness</b> (self-paced, about 20 minutes). For everyone in recruiting and HR who chooses, runs or reviews AI tools. Learners leave with the two questions to ask about any feature, “Does it actually work for us?” and “Is it legal?”, and a sense of where the new country’s rules differ from home. In a real rollout, their confidence ratings show the workshop team where the group was most sure and most wrong.</li>
 									<li><b>Tool inventory: pre-work.</b> Each tool owner lists the AI tools and features the team uses today: what each one decides, what data it reads (CVs, video, voice), which countries it runs in and when its contract is up.</li>
-									<li><b>Deep-dive workshop: decisions.</b> Recruiting and HR sit down with legal, compliance and the Head or VP of People &amp; Talent. Together they take every feature from the inventory through the scenario’s two questions: does it make sense, and is it legal in every country it will run in? Each feature leaves the room with one decision: <b>keep</b>, <b>expand</b> (to more roles or countries), <b>ditch</b>, or <b>switch</b> (to another tool, or back to a person). Because the people who own the risk and the person who owns the budget are in the same room, decisions don’t wait for a second round. The output is a decision list per tool and country, with a reason at each level, an owner and a date.</li>
+									<li><b>Deep-dive workshop: decisions.</b> Recruiting and HR sit down with legal, compliance and the Head or VP of People &amp; Talent. Together they take every feature from the inventory through the scenario’s two questions: does it actually work for us, and is it legal in every country it will run in? Each feature leaves the room with one decision: <b>keep</b>, <b>expand</b> (to more roles or countries), <b>ditch</b>, or <b>switch</b> (to another tool, or back to a person). Because the people who own the risk and the person who owns the budget are in the same room, decisions don’t wait for a second round. The output is a decision list per tool and country, with a reason at each level, an owner and a date.</li>
 								</ol>
 								<h3>Who I’d build it with</h3>
 								<p>In a real project, I wouldn’t build this alone.</p>
