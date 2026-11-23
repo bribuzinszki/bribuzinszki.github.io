@@ -1,0 +1,784 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>How I Build Learning in Startups · Brigitta Buzinszki</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Rolling ADDIE: how I build learning in startups. Every phase of ADDIE kept, modules staggered so experts review one while I write the next, with quality gates instead of polish." />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Brigitta Buzinszki" />
+		<meta property="og:title" content="How I Build Learning in Startups · Brigitta Buzinszki" />
+		<meta property="og:description" content="Rolling ADDIE: how I build learning in startups. Every phase of ADDIE kept, modules staggered so experts review one while I write the next, with quality gates instead of polish." />
+		<meta property="og:url" content="https://bribuzinszki.github.io/how-i-build.html" />
+		<meta property="og:image" content="https://bribuzinszki.github.io/images/og-image.png?v=2" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="images/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+		<link rel="icon" href="images/logo.svg?v=2" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<div class="inner">
+
+							<!-- Logo -->
+								<a href="index.html" class="logo">
+									<span class="symbol"><img src="images/logo.svg" alt="" /></span><span class="title">Brigitta Buzinszki</span>
+								</a>
+
+							<!-- Nav -->
+								<nav>
+									<ul>
+										<li><a href="#menu">Menu</a></li>
+									</ul>
+								</nav>
+
+							<!-- Contact (scrolls with the page, unlike the fixed Menu button) -->
+								<ul class="contact-icons">
+									<li><a href="mailto:b.buzinszki@gmail.com" class="icon solid fa-envelope" aria-label="Email"><span class="label">Email</span></a></li>
+									<li><a href="https://www.linkedin.com/in/brigitta-buzinszki-946b92165/" class="icon brands fa-linkedin-in" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
+								</ul>
+
+						</div>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<h2>Menu</h2>
+						<ul>
+							<li><a href="index.html">Home</a></li>
+							<li>
+								<a href="index.html#try-it">Try It Yourself</a>
+								<ul>
+									<li><a href="rag-exercise.html">Grounding AI with RAG</a></li>
+									<li><a href="eu-ai-act-high-risk.html">EU AI Act: High Risk Applications</a></li>
+									<li><a href="inference-exercise.html">Inference</a></li>
+									<li><a href="ai-recruiting-scenario.html">AI in Recruiting: Two Countries</a></li>
+									<li><a href="sell-this-banana.html">Sell this Banana</a></li>
+									<li><a href="agents-course.html">Working with AI Agents</a></li>
+									<li><a href="maliciousagents.html">ARTEX: When Security Agents Change Sides</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="index.html#case-studies">Case Studies</a>
+								<ul>
+									<li><a href="case-intro-to-llms.html">Intro to LLMs</a></li>
+									<li><a href="case-eu-ai-act.html">EU AI Act Essentials</a></li>
+									<li><a href="case-technical-onboarding.html">Technical Onboarding as a Test Bench</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="index.html#frameworks">Field-Tested Frameworks</a>
+								<ul>
+									<li><a href="how-i-build.html">How I Build in Startups</a></li>
+									<li><a href="framework-sme-feedback.html">SME Feedback Framework</a></li>
+									<li><a href="framework-sme-replies.html">How I Get SMEs to Reply</a></li>
+								</ul>
+							</li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" role="main">
+						<div class="inner">
+
+							<!-- ============ HOW I BUILD (Rolling ADDIE) START ============ -->
+							<style>
+								#rw {
+									/* Palette from the portfolio (Phantom greys + the accessible accent shades). One colour per kind of work:
+									   dark = analyze / pilot / evaluate, pink = my writing, blue = the experts' review time, teal = develop */
+									--rw-fg: #585858;
+									--rw-fg-bold: #3c3b3b;
+									--rw-fg-light: #6e6e6e;
+									--rw-bg: #ffffff;
+									--rw-bg-alt: #f6f6f6;
+									--rw-dark: #333333;
+									--rw-border: #c9c9c9;
+									--rw-pink: #c2335b;
+									--rw-blue: #0c6ea7;
+									--rw-blue-tint: #dcebf5;
+									--rw-teal: #277166;
+									--rw-radius: 4px;
+									--rw-T: 76; /* length of the time axis, in schematic days (long enough for the classic version) */
+									--rw-label: 7.5em;
+								}
+								#rw *, #rw *::before, #rw *::after { box-sizing: border-box; }
+								#rw [hidden] { display: none !important; }
+								#rw :focus-visible { outline: 2px solid var(--rw-pink); outline-offset: 3px; }
+								#rw .p-frame { --k: var(--rw-dark); }
+								#rw .p-write { --k: var(--rw-pink); }
+								#rw .p-review { --k: var(--rw-blue); }
+								#rw .p-dev { --k: var(--rw-teal); }
+								#rw .rw-eyebrow { display: block; margin-bottom: 0.9em; font-size: 0.7em; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rw-pink); }
+								#rw h2 { margin: 0 0 0.6em; font-size: 1.75em; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-transform: none; color: var(--rw-fg-bold); }
+								#rw .rw-section { margin-top: 4em; padding-top: 3em; border-top: 1px solid var(--rw-border); }
+								#rw .rw-section > ul { margin-bottom: 1.5em; }
+
+								/* ---------- Hero: title next to the "shipped without shame" stamp ---------- */
+								#rw .rw-hero { display: grid; grid-template-columns: minmax(0, 1fr) 14em; gap: 3em; align-items: center; margin-bottom: 1em; }
+								#rw .rw-hero h1 { margin-bottom: 0.5em; }
+								#rw .rw-stamp {
+									justify-self: center; padding: 1.1em 1.3em 1em; text-align: center; line-height: 1.15; color: var(--rw-pink);
+									border: 4px double var(--rw-pink); border-radius: var(--rw-radius); transform: rotate(-6deg);
+								}
+								#rw .rw-stamp b { display: block; font-size: 1.3em; font-weight: 900; letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; }
+								#rw .rw-stamp small { display: block; margin-top: 0.75em; padding-top: 0.6em; border-top: 1px solid currentColor; font-size: 0.7em; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+
+								/* ---------- The short version ---------- */
+								#rw .rw-short { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25em; margin: 0; padding: 0; list-style: none; }
+								#rw .rw-short li { margin: 0; padding: 1.2em 1.35em; background: var(--rw-bg-alt); border-radius: var(--rw-radius); }
+								#rw .rw-short b { display: block; margin-bottom: 0.35em; font-size: 1.05em; color: var(--rw-fg-bold); }
+
+								/* ---------- The lab: chart, stepper, phase tabs ---------- */
+								#rw .rw-lab { margin: 2em 0 0; padding: 1.75em; border: 1px solid var(--rw-border); border-radius: var(--rw-radius); }
+								#rw .rw-toolbar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1em; margin-bottom: 1.25em; }
+								#rw.rw-js .rw-toolbar { display: flex; }
+								#rw .rw-toolbar .rw-eyebrow { margin: 0; }
+								#rw .rw-toggle { display: inline-flex; padding: 3px; background: var(--rw-bg-alt); border-radius: var(--rw-radius); }
+								#rw .rw-toggle button,
+								#rw .rw-nav button,
+								#rw .rw-tab {
+									height: auto; min-height: 44px; line-height: 1.2; white-space: normal; box-shadow: none; background: transparent;
+									font-size: 0.7em; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rw-fg) !important;
+								}
+								#rw .rw-toggle button { padding: 0 1.1em; border-radius: 3px; }
+								#rw .rw-toggle button:hover { box-shadow: none; color: var(--rw-pink) !important; }
+								#rw .rw-toggle button[aria-pressed="true"] { background: var(--rw-dark); color: #ffffff !important; }
+
+								/* Chart: one row per lane, bars placed on a schematic time axis (--s start, --d duration, both in days) */
+								#rw .rw-chart { position: relative; }
+								#rw .rw-row { display: grid; grid-template-columns: var(--rw-label) minmax(0, 1fr); align-items: center; }
+								#rw .rw-row-label { padding-right: 0.75em; font-size: 0.8em; font-weight: 700; line-height: 1.15; color: var(--rw-fg-bold); }
+								#rw .rw-row-label small { display: block; font-size: 0.85em; font-weight: 400; color: var(--rw-fg-light); }
+								#rw .rw-track { position: relative; height: 2.4em; }
+								#rw .rw-row + .rw-row .rw-track { border-top: 1px solid var(--rw-bg-alt); }
+								#rw .rw-row-axis .rw-track { height: 1.9em; border-top: 0 !important; }
+								#rw .rw-bar {
+									position: absolute; top: 0.65em; height: 2.2em; /* in the bar's own em (font-size 0.68em), centred in the 2.4em track */
+									left: calc(var(--s) / var(--rw-T) * 100%); width: calc(var(--d) / var(--rw-T) * 100%);
+									display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
+									border-radius: 3px; box-shadow: 0 0 0 1px var(--rw-bg);
+									font-size: 0.68em; font-weight: 700; white-space: nowrap; color: #ffffff;
+									transition: left 0.6s ease, width 0.6s ease, opacity 0.3s ease; z-index: 2;
+								}
+								#rw .rw-bar.k-frame { background: var(--rw-dark); }
+								#rw .rw-bar.k-write { background: var(--rw-pink); }
+								#rw .rw-bar.k-dev { background: var(--rw-teal); }
+								/* Review stripes get lighter (--w) on later modules: less left to review, because lessons carry over */
+								#rw .rw-bar.k-review {
+									color: var(--rw-blue); background: var(--rw-bg) repeating-linear-gradient(135deg, rgba(12, 110, 167, calc(var(--w, 1) * 0.3)) 0 5px, transparent 5px 10px);
+									box-shadow: inset 0 0 0 1.5px var(--rw-blue), 0 0 0 1px var(--rw-bg);
+								}
+								/* Module rows have two lanes, as in the sketch: design and reviews on top, redraft and develop below */
+								#rw .rw-row.is-mod .rw-track { height: 3.7em; }
+								#rw .rw-bar.l2 { top: 3.05em; }
+								#rw .rw-chart.is-stepping .rw-bar { opacity: 0.2; }
+								#rw .rw-chart.is-stepping .rw-bar.is-now { opacity: 1; }
+								#rw .rw-tag {
+									position: absolute; bottom: 0.3em; left: calc(var(--x) / var(--rw-T) * 100%); transform: translateX(-50%);
+									font-size: 0.62em; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--rw-fg-light);
+									transition: left 0.6s ease;
+								}
+								#rw .rw-tag.is-live { color: var(--rw-dark); }
+								#rw .rw-tag.is-feedback { color: var(--rw-blue); }
+								#rw .rw-mark.is-feedback { border-left-color: var(--rw-blue); opacity: 0.6; }
+								#rw .is-bottom .rw-tag { top: 0.4em; bottom: auto; font-weight: 700; letter-spacing: 0.1em; }
+								#rw .rw-time { position: absolute; right: 0; top: 0.4em; font-size: 0.62em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-fg-light); }
+								#rw .rw-overlay { position: absolute; top: 1.9em; bottom: 1.9em; left: var(--rw-label); right: 0; pointer-events: none; z-index: 1; } /* behind the bars, so lines never cover a label */
+								#rw .rw-mark { position: absolute; top: 0; bottom: 0; left: calc(var(--x) / var(--rw-T) * 100%); border-left: 1.5px dashed var(--rw-border); transition: left 0.6s ease; }
+								#rw .rw-mark.is-live { border-left: 2px solid var(--rw-dark); }
+								#rw .rw-playhead { position: absolute; top: -0.3em; bottom: -0.3em; left: calc(var(--x) / var(--rw-T) * 100%); border-left: 2px solid var(--rw-pink); transition: left 0.45s ease; }
+								#rw .rw-playhead::before { content: ''; position: absolute; top: -0.35em; left: -0.45em; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--rw-pink); }
+
+								#rw .rw-legend { display: flex; flex-wrap: wrap; gap: 0.5em 1.5em; margin: 1.25em 0 0; padding: 0; list-style: none; font-size: 0.8em; }
+								#rw .rw-legend li { display: flex; align-items: center; gap: 0.5em; margin: 0; padding: 0; }
+								#rw .rw-swatch { position: relative; flex: none; width: 1.6em; height: 0.9em; border-radius: 2px; }
+								#rw .rw-swatch.rw-bar { position: relative; top: auto; bottom: auto; left: auto; width: 1.6em; font-size: inherit; box-shadow: none; cursor: default; transition: none; }
+								#rw .rw-swatch.k-review { box-shadow: inset 0 0 0 1.5px var(--rw-blue); }
+								#rw .rw-swatch.is-light { --w: 0.35; }
+								#rw .rw-key { margin: 0.5em 0 0; font-size: 0.75em; color: var(--rw-fg-light); }
+
+								/* Stepper (only with JavaScript; without it, the numbered list below shows instead) */
+								#rw .rw-stepper { display: none; align-items: center; gap: 1.25em; margin-top: 1.5em; padding: 1.1em 1.25em; background: var(--rw-bg-alt); border-left: 4px solid var(--rw-pink); border-radius: var(--rw-radius); }
+								#rw.rw-js .rw-stepper { display: flex; }
+								#rw .rw-stepper.is-classic { border-left-color: var(--rw-dark); }
+								#rw .rw-say { flex: 1; min-width: 0; }
+								#rw .rw-count { display: block; margin-bottom: 0.35em; font-size: 0.65em; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rw-pink); }
+								#rw .is-classic .rw-count { color: var(--rw-dark); }
+								#rw .rw-caption { min-height: 4.65em; margin: 0; color: var(--rw-fg-bold); }
+								#rw .rw-nav { display: flex; flex: none; gap: 0.5em; }
+								#rw .rw-nav button { padding: 0 1.2em; border-radius: var(--rw-radius); background: var(--rw-bg); box-shadow: inset 0 0 0 2px var(--rw-fg); }
+								#rw .rw-nav button:hover { color: var(--rw-pink) !important; box-shadow: inset 0 0 0 2px var(--rw-pink); }
+								#rw .rw-nav .rw-next { background: var(--rw-fg); box-shadow: none; color: #ffffff !important; }
+								#rw .rw-nav .rw-next:hover { background: var(--rw-pink); box-shadow: none; color: #ffffff !important; }
+								#rw.rw-js .rw-steps { display: none; }
+								#rw .rw-steps { margin: 1.5em 0 0; }
+
+								/* Phase tabs (only with JavaScript; without it, all phases show one after another) */
+								#rw .rw-tabs { display: none; flex-wrap: wrap; gap: 0 0.25em; margin: 2.25em 0 0; border-bottom: 1px solid var(--rw-border); scroll-margin-top: 1em; }
+								#rw.rw-js .rw-tabs { display: flex; }
+								#rw .rw-tab { display: inline-flex; align-items: center; gap: 0.6em; margin-bottom: -1px; padding: 0 0.9em; border-radius: 0; border-bottom: 3px solid transparent; }
+								#rw .rw-tab:hover { box-shadow: none; color: var(--rw-pink) !important; }
+								#rw .rw-tab[aria-selected="true"] { color: var(--rw-fg-bold) !important; border-bottom-color: var(--k); }
+								#rw .rw-dot { flex: none; width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--k); }
+								#rw .p-review .rw-dot { background: var(--rw-blue-tint); box-shadow: inset 0 0 0 1.5px var(--rw-blue); }
+								#rw .rw-panel { padding-top: 2em; }
+								#rw.rw-js .rw-panel:not(.is-active) { display: none; }
+								#rw .rw-panel h3 { margin: 0 0 0.9em; font-size: 1.35em; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-transform: none; color: var(--rw-fg-bold); }
+								#rw .rw-panel h3 small { display: block; margin-bottom: 0.45em; font-size: 0.5em; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; color: var(--k); }
+								#rw .p-review h3 small { color: var(--rw-blue); }
+								#rw .rw-panel-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2em; }
+								#rw .rw-panel ul, #rw .rw-panel ol { margin-bottom: 1em; }
+								#rw .rw-panel li { padding-left: 0.25em; margin-bottom: 0.4em; }
+								#rw .rw-box { margin: 0 0 1em; padding: 1em 1.2em; background: var(--rw-bg-alt); border-left: 4px solid var(--k); border-radius: var(--rw-radius); }
+								#rw .rw-box p, #rw .rw-box ul { margin: 0; }
+								#rw .rw-box p + p, #rw .rw-box p + ul { margin-top: 0.6em; }
+								#rw .rw-box-head { display: block; margin-bottom: 0.45em; font-size: 0.65em; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; color: var(--k); }
+								#rw .p-review .rw-box-head { color: var(--rw-blue); }
+								#rw .rw-tools { margin: 0; font-size: 0.85em; color: var(--rw-fg-light); }
+								#rw .rw-tools b { color: var(--rw-fg-bold); }
+
+								/* ---------- "Saying no" pairs ---------- */
+								#rw .rw-nos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5em; margin: 1.5em 0 0; }
+								#rw .rw-no { padding: 1.3em 1.4em 0.4em; border: 1px solid var(--rw-border); border-radius: var(--rw-radius); }
+								#rw .rw-no h3 { margin: 0 0 0.6em; font-size: 1.1em; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--rw-fg-bold); }
+								#rw .rw-plan { margin: 0 0 1em; padding: 0.6em 0.9em; background: var(--rw-bg-alt); border-radius: var(--rw-radius); font-size: 0.9em; }
+								#rw .rw-plan s { text-decoration-color: var(--rw-pink); text-decoration-thickness: 2px; }
+
+								#rw .rw-closing { margin-top: 4em; padding-top: 3em; border-top: 1px solid var(--rw-border); }
+								#rw .rw-closing a { font-weight: 700; }
+
+								@media screen and (max-width: 980px) {
+									#rw .rw-panel-grid, #rw .rw-nos { grid-template-columns: minmax(0, 1fr); gap: 0; }
+									#rw .rw-nos { gap: 1.25em; }
+								}
+								@media screen and (max-width: 736px) {
+									#rw { --rw-label: 4.6em; }
+									#rw .rw-hero { grid-template-columns: minmax(0, 1fr); gap: 0.5em; }
+									#rw .rw-stamp { justify-self: start; margin: 0 0 1.5em 0.5em; font-size: 0.85em; }
+									#rw h2 { font-size: 1.45em; }
+									#rw .rw-short { grid-template-columns: minmax(0, 1fr); gap: 0.9em; }
+									#rw .rw-lab { margin-left: -0.75em; margin-right: -0.75em; padding: 1.1em 0.9em; }
+									#rw .rw-row-label { font-size: 0.7em; padding-right: 0.5em; }
+									#rw .rw-row-label small { display: none; }
+																		#rw .rw-tag, #rw .rw-time { font-size: 0.55em; letter-spacing: 0.1em; }
+									#rw .rw-stepper { flex-direction: column; align-items: stretch; gap: 0.9em; padding: 1em; }
+									#rw .rw-caption { min-height: 0; }
+									#rw .rw-nav button { flex: 1; }
+									#rw .rw-tab { padding: 0 0.6em; font-size: 0.62em; letter-spacing: 0.12em; }
+								}
+								@media (prefers-reduced-motion: reduce) {
+									#rw .rw-stamp { transform: none; }
+									#rw .rw-bar, #rw .rw-tag, #rw .rw-mark, #rw .rw-playhead { transition: none; }
+								}
+							</style>
+
+							<article id="rw">
+								<div class="rw-hero">
+									<div>
+										<span class="rw-eyebrow">Rolling ADDIE</span>
+										<h1>How I build learning in startups</h1>
+										<p class="cs-lead">I kept every phase of ADDIE and changed the timing. Modules roll through the phases one after another, so while the experts review Module 1, I’m already writing Module 2.</p>
+									</div>
+									<p class="rw-stamp" aria-label="A rubber stamp: shipped without shame, after two reviews and one pilot"><b>Shipped</b><b>without shame</b><small>2 reviews · 1 pilot</small></p>
+								</div>
+
+								<p>ADDIE has a reputation for being slow. You analyze everything, then design everything, then develop everything, and by the time you’re done, the product has moved on. I still need every phase. What I don’t need is to finish a phase for the whole course before the next one can start.</p>
+								<p>In my projects, writing is the quickest part. Expert reviews take the longest, because experts have day jobs. So I make sure nobody waits: not me, not the experts, and not the designer or video editor.</p>
+
+								<section class="rw-section" aria-labelledby="rw-short-title">
+									<h2 id="rw-short-title">The short version</h2>
+									<ul class="rw-short">
+										<li><b>A long start, a short middle.</b> I spend days to weeks learning the product, the learners and the goal. That’s what makes design fast: for a one-hour course, my first module draft takes one or two days.</li>
+										<li><b>Staggered, not sequential.</b> Modules move through design, review and development one after another, so the work overlaps instead of queuing. Mine too: I often redraft one module while I write the next.</li>
+										<li><b>Quality gates instead of polish.</b> Every module goes through two reviews with a redraft in between, and the whole course goes through a pilot with people from outside the project. After that, we ship without shame.</li>
+										<li><b>Two scorecards.</b> One for the learners: did they find it, use it and need less support? One for the team: did we deliver fast, on budget, and with as little of our experts’ time as possible?</li>
+									</ul>
+								</section>
+
+								<section class="rw-section" aria-labelledby="rw-lab-title">
+									<h2 id="rw-lab-title">Watch a course roll through it</h2>
+									<p>Four modules, from kick-off to launch. Step through it, or compare it with classic ADDIE. Tap a bar or a tab to see what happens in that phase.</p>
+
+									<div class="rw-lab">
+										<div class="rw-toolbar">
+											<span class="rw-eyebrow">A course with four modules</span>
+											<div class="rw-toggle" role="group" aria-label="Compare">
+												<button type="button" data-mode="rolling" aria-pressed="true">Rolling</button>
+												<button type="button" data-mode="classic" aria-pressed="false">Classic ADDIE</button>
+											</div>
+										</div>
+
+										<div class="rw-chart" id="rw-chart" role="img" aria-label="Chart of a four-module course in Rolling ADDIE. After the analysis, each module goes through design, a first review, a redraft and a second review, then development. The next module starts as soon as the one before goes to review. Redrafts start while the first review is still running, as the comments come in, so I often redraft one module while writing the next. Development starts on approved parts and prep work before the second review ends. Later reviews are lighter, because lessons from earlier modules carry over. A pilot and the launch follow, then the evaluation. The steps below the chart walk through it.">
+											<div class="rw-row rw-row-axis"><span></span><div class="rw-track">
+												<span class="rw-tag" style="--x:6">Kick-off</span>
+												<span class="rw-tag" id="rw-ghost-tag" style="--x:42" hidden>Rolling was live here</span>
+												<span class="rw-tag is-live" style="--x:42" data-c="69">Live</span>
+											</div></div>
+											<div class="rw-row"><span class="rw-row-label">Analyze</span><div class="rw-track">
+												<span class="rw-bar k-frame" style="--s:0;--d:6" data-c="0,6" data-tab="analyze" title="Analyze, then kick-off"></span>
+											</div></div>
+											<div class="rw-row is-mod"><span class="rw-row-label">Module 1</span><div class="rw-track">
+												<span class="rw-bar k-write" style="--s:6;--d:5" data-c="6,5" data-tab="design" title="Module 1: design (the first module sets the pattern)">D</span>
+												<span class="rw-bar k-review" style="--s:11;--d:6;--w:1" data-c="20,15" data-w="1" data-tab="review" title="Module 1: review 1">R1</span>
+												<span class="rw-bar k-review" style="--s:18.5;--d:6;--w:1" data-c="36.5,15" data-w="1" data-tab="review" title="Module 1: review 2, the OK to go">R2</span>
+												<span class="rw-bar k-write l2" style="--s:12.5;--d:6" data-c="21.5,15" data-tab="review" title="Module 1: redraft, as the comments come in">Re</span>
+												<span class="rw-bar k-dev l2" style="--s:23;--d:6" data-c="50,15" data-tab="develop" title="Module 1: develop (approved parts and prep work start before the last OK)">Dev</span>
+											</div></div>
+											<div class="rw-row is-mod"><span class="rw-row-label">Module 2</span><div class="rw-track">
+												<span class="rw-bar k-write" style="--s:11;--d:3" data-c="11,3" data-tab="design" title="Module 2: design">D</span>
+												<span class="rw-bar k-review" style="--s:14;--d:6;--w:0.7" data-c="20,15" data-w="0.7" data-tab="review" title="Module 2: review 1">R1</span>
+												<span class="rw-bar k-review" style="--s:21.5;--d:6;--w:0.7" data-c="36.5,15" data-w="0.7" data-tab="review" title="Module 2: review 2, the OK to go">R2</span>
+												<span class="rw-bar k-write l2" style="--s:15.5;--d:6" data-c="21.5,15" data-tab="review" title="Module 2: redraft, as the comments come in">Re</span>
+												<span class="rw-bar k-dev l2" style="--s:26;--d:6" data-c="50,15" data-tab="develop" title="Module 2: develop (approved parts and prep work start before the last OK)">Dev</span>
+											</div></div>
+											<div class="rw-row is-mod"><span class="rw-row-label">Module 3</span><div class="rw-track">
+												<span class="rw-bar k-write" style="--s:14;--d:3" data-c="14,3" data-tab="design" title="Module 3: design">D</span>
+												<span class="rw-bar k-review" style="--s:17;--d:6;--w:0.5" data-c="20,15" data-w="0.5" data-tab="review" title="Module 3: review 1">R1</span>
+												<span class="rw-bar k-review" style="--s:24.5;--d:6;--w:0.5" data-c="36.5,15" data-w="0.5" data-tab="review" title="Module 3: review 2, the OK to go">R2</span>
+												<span class="rw-bar k-write l2" style="--s:18.5;--d:6" data-c="21.5,15" data-tab="review" title="Module 3: redraft, as the comments come in">Re</span>
+												<span class="rw-bar k-dev l2" style="--s:29;--d:6" data-c="50,15" data-tab="develop" title="Module 3: develop (approved parts and prep work start before the last OK)">Dev</span>
+											</div></div>
+											<div class="rw-row is-mod"><span class="rw-row-label">Module 4<small>moving feature</small></span><div class="rw-track">
+												<span class="rw-bar k-write" style="--s:17;--d:3" data-c="17,3" data-tab="design" title="Module 4: design (its feature was still moving, so it comes last)">D</span>
+												<span class="rw-bar k-review" style="--s:20;--d:6;--w:0.35" data-c="20,15" data-w="0.35" data-tab="review" title="Module 4: review 1">R1</span>
+												<span class="rw-bar k-review" style="--s:27.5;--d:6;--w:0.35" data-c="36.5,15" data-w="0.35" data-tab="review" title="Module 4: review 2, the OK to go">R2</span>
+												<span class="rw-bar k-write l2" style="--s:21.5;--d:6" data-c="21.5,15" data-tab="review" title="Module 4: redraft, as the comments come in">Re</span>
+												<span class="rw-bar k-dev l2" style="--s:32;--d:6" data-c="50,15" data-tab="develop" title="Module 4: develop (approved parts and prep work start before the last OK)">Dev</span>
+											</div></div>
+											<div class="rw-row"><span class="rw-row-label">Pilot</span><div class="rw-track">
+												<span class="rw-bar k-frame" style="--s:38;--d:4" data-c="65,4" data-tab="implement" title="Pilot with one or two outsiders"></span>
+											</div></div>
+											<div class="rw-row"><span class="rw-row-label">Evaluate</span><div class="rw-track">
+												<span class="rw-bar k-frame" style="--s:42;--d:6" data-c="69,6" data-tab="evaluate" title="Post-mortem, then the evaluation two to three weeks later"></span>
+											</div></div>
+											<div class="rw-row rw-row-axis is-bottom"><span></span><div class="rw-track">
+												<span class="rw-tag is-feedback" style="--x:12.5" data-c="21.5">First feedback</span>
+												<span class="rw-time">Time →</span>
+											</div></div>
+											<div class="rw-overlay" aria-hidden="true">
+												<span class="rw-mark" style="--x:6"></span>
+												<span class="rw-mark is-feedback" style="--x:12.5" data-c="21.5"></span>
+												<span class="rw-mark" id="rw-ghost" style="--x:42" hidden></span>
+												<span class="rw-mark is-live" style="--x:42" data-c="69"></span>
+												<span class="rw-playhead" id="rw-playhead" style="--x:0" hidden></span>
+											</div>
+										</div>
+
+										<ul class="rw-legend">
+											<li><span class="rw-swatch rw-bar k-frame"></span>Analyze, pilot, evaluate</li>
+											<li><span class="rw-swatch rw-bar k-write"></span>Write and redraft (my time)</li>
+											<li><span class="rw-swatch rw-bar k-review"></span>Review (the experts’ time)</li>
+											<li><span class="rw-swatch rw-bar k-review is-light"></span>Lighter review: less left to fix</li>
+											<li><span class="rw-swatch rw-bar k-dev"></span>Develop (design and video)</li>
+										</ul>
+										<p class="rw-key">D design · R1 first review · Re redraft · R2 second review · Dev develop. Schematic timing: how my projects usually run. Later reviews take the same window, but there’s less in them, because I carry what the experts taught me into the next module.</p>
+
+										<div class="rw-stepper" id="rw-stepper">
+											<div class="rw-say">
+												<span class="rw-count" id="rw-count"></span>
+												<p class="rw-caption" id="rw-caption" aria-live="polite"></p>
+											</div>
+											<div class="rw-nav">
+												<button type="button" id="rw-back">Back</button>
+												<button type="button" class="rw-next" id="rw-next">Next</button>
+											</div>
+										</div>
+
+										<ol class="rw-steps" id="rw-steps">
+											<li data-t="3" data-tab="analyze"><b>Analyze.</b> I learn the product, the learners and what they need to be able to do. With the stakeholders, I agree on the format and on how we’ll measure success. Then we kick off.</li>
+											<li data-t="8.5" data-tab="design"><b>The first module.</b> It takes the longest, because it sets the pattern for the rest: the story, the terms we use, how many videos and interactions, and where activation, recall and the case studies go.</li>
+											<li data-t="12" data-tab="review"><b>No waiting.</b> Module 1 goes to the experts. While they review it, I write Module 2. From here on, a module takes me two to three days.</li>
+											<li data-t="13.5" data-tab="review"><b>Comments trickle in.</b> The experts comment across their review window, so I work their comments in as they arrive. That’s why I’m often redrafting one module while I write the next.</li>
+											<li data-t="18.5" data-tab="design"><b>Module 4 comes last.</b> It covers a feature that might not make the next release. I’ve kept its spot and prepared what I can, and I write it once the release is settled.</li>
+											<li data-t="21" data-tab="review"><b>Less to review.</b> Every review teaches me something, and it goes straight into the next module. So the experts find less to fix as we go: same review window, less work inside it. That’s the lighter stripes.</li>
+											<li data-t="24" data-tab="develop"><b>The OK to go, and development.</b> Module 1 is in its second review. The designer and video editor don’t wait for the very end of it: they start on the parts that are already approved, and on prep work.</li>
+											<li data-t="40" data-tab="implement"><b>Pilot.</b> One or two people who had nothing to do with the project go through the whole course. By now, they should only find small things: a typo, a step in the wrong order, an explanation that needs new words.</li>
+											<li data-t="45" data-tab="evaluate"><b>Live, without shame.</b> Right after launch, we hold a post-mortem on what went well and what didn’t. Two to three weeks later, I look at the numbers and follow up with the stakeholders.</li>
+										</ol>
+										<p id="rw-intro" hidden>A course with four modules. Press <b>Next</b> to follow it from kick-off to launch.</p>
+										<p id="rw-classic" hidden><b>Same work, same people, one phase at a time.</b> Drawn conservatively: each phase takes as long for the whole course as it took for all four modules in the rolling version, and I still do one thing at a time. Even so, the launch moves this far. In practice, it moves further: a big script takes the experts longer to get through, every review is at full weight because nothing from Module 1 could carry over, and a whole course’s worth of feedback lands on me at once while everything else waits.</p>
+
+										<div class="rw-tabs" id="rw-tabs" role="tablist" aria-label="Phases">
+											<button type="button" class="rw-tab p-frame" role="tab" id="rw-tab-analyze" aria-controls="rw-panel-analyze" aria-selected="true" data-tab="analyze"><span class="rw-dot"></span>Analyze</button>
+											<button type="button" class="rw-tab p-write" role="tab" id="rw-tab-design" aria-controls="rw-panel-design" aria-selected="false" tabindex="-1" data-tab="design"><span class="rw-dot"></span>Design</button>
+											<button type="button" class="rw-tab p-review" role="tab" id="rw-tab-review" aria-controls="rw-panel-review" aria-selected="false" tabindex="-1" data-tab="review"><span class="rw-dot"></span>Review</button>
+											<button type="button" class="rw-tab p-dev" role="tab" id="rw-tab-develop" aria-controls="rw-panel-develop" aria-selected="false" tabindex="-1" data-tab="develop"><span class="rw-dot"></span>Develop</button>
+											<button type="button" class="rw-tab p-frame" role="tab" id="rw-tab-implement" aria-controls="rw-panel-implement" aria-selected="false" tabindex="-1" data-tab="implement"><span class="rw-dot"></span>Implement</button>
+											<button type="button" class="rw-tab p-frame" role="tab" id="rw-tab-evaluate" aria-controls="rw-panel-evaluate" aria-selected="false" tabindex="-1" data-tab="evaluate"><span class="rw-dot"></span>Evaluate</button>
+										</div>
+
+										<section class="rw-panel p-frame is-active" id="rw-panel-analyze" role="tabpanel" aria-labelledby="rw-tab-analyze">
+											<h3><small>Analyze</small>Learn first, so the experts don’t have to teach me</h3>
+											<div class="rw-panel-grid">
+												<div>
+													<ul>
+														<li>I learn the product or topic: a few days to two weeks.</li>
+														<li>I define the learners with my stakeholders, or establish them if nobody has yet.</li>
+														<li>We agree on the skills, the format (a video, a course, an explainer page, in-product learning or a workshop), how often it runs, and how we’ll measure success.</li>
+														<li>I get to know every stakeholder and expert. I need my manager fully behind the project, and the experts on board, because they give me their time. Without them, I’m nothing.</li>
+														<li>Big cross-functional projects get a project agreement; small ones get a short draft with the KPIs. Either way, there’s a kick-off, and that’s where we agree how experts give feedback (my <a href="framework-sme-feedback.html">SME Feedback Framework</a>).</li>
+													</ul>
+													<p class="rw-tools"><b>Tools:</b> Notion, Google Docs, Jira</p>
+												</div>
+												<div>
+													<div class="rw-box"><span class="rw-box-head">Startup twist</span><p>The long start pays for the short middle. The better I know the topic, the sharper my questions, and the less of the experts’ time I need. More in <a href="framework-sme-replies.html">How I Get SMEs to Reply</a>.</p></div>
+													<div class="rw-box"><span class="rw-box-head">In the EU AI Act course</span><p>One week of discovery: one meeting with the client, then email and shared Google Docs.</p></div>
+												</div>
+											</div>
+										</section>
+
+										<section class="rw-panel p-write" id="rw-panel-design" role="tabpanel" aria-labelledby="rw-tab-design">
+											<h3><small>Design</small>The quickest phase</h3>
+											<div class="rw-panel-grid">
+												<div>
+													<ul>
+														<li>I write the script one module at a time, often while I redraft the one before.</li>
+														<li>AI drafts the first version. Then I rewrite it so it sounds like a person talking.</li>
+														<li>For a one-hour course with four modules, my first module draft is done in one or two days.</li>
+														<li>I mark the passages that might still change, and they get finished last (see <a href="#moving">When the product won’t hold still</a>).</li>
+													</ul>
+													<p class="rw-tools"><b>Tools:</b> Notion, Google Docs, Claude Code</p>
+												</div>
+												<div>
+													<div class="rw-box"><span class="rw-box-head">In the EU AI Act course</span><p>The first module draft was ready two weeks after kick-off, because it set the pattern. We had to agree on the story we wanted to tell, how many videos and interactions each module would have, and where activation, recall and our case studies would go.</p><p>Every module after that took two to three days to write.</p></div>
+												</div>
+											</div>
+										</section>
+
+										<section class="rw-panel p-review" id="rw-panel-review" role="tabpanel" aria-labelledby="rw-tab-review">
+											<h3><small>Review</small>Quality gates instead of polish</h3>
+											<div class="rw-panel-grid">
+												<div>
+													<ol>
+														<li><b>Review 1:</b> the experts, plus another instructional designer.</li>
+														<li><b>Redraft:</b> I work their comments in as they arrive, without waiting for the review window to close.</li>
+														<li><b>Review 2:</b> the OK to go.</li>
+													</ol>
+													<p><b>Less to review as we go.</b> What the experts correct in Module 1, I don’t repeat in Module 2. So later reviews take the same window, but there’s less in them.</p>
+													<p><b>Consistency is my job, not the experts’.</b> They’re experts in their field, not learning designers, so I don’t ask them whether the whole course feels consistent. We settle that up front: before we start or in Module 1, we agree on the terms. When I build in German, that includes how we translate certain English expressions, and whether we address learners as <i lang="de">du</i> or <i lang="de">Sie</i>. After that, every module follows the same rules, and the experts can focus on whether the content is right.</p>
+													<p><b>Protecting the experts’ time.</b> I write the script in Notion or Google Docs and give a review window instead of a date: “between Tuesday and Friday” lets reviewers fit it in where it suits them. If they’re swamped, I mark the spots where I’m unsure, and they review only those. Across time zones, voice messages and screen recordings replace meetings.</p>
+													<p class="rw-tools"><b>Tools:</b> Notion, Google Docs, voice messages, screen recordings</p>
+												</div>
+												<div>
+													<div class="rw-box"><span class="rw-box-head">Startup twist</span><p>No second instructional designer? There’s usually someone who knows how people learn: an onboarding manager, a trainer, or someone who runs workshops. When their time is short, the expert does Review 1 and they do Review 2. That’s still two reviews, with less time taken from each person.</p></div>
+													<div class="rw-box"><span class="rw-box-head">In the EU AI Act course</span><p>Reviews were the slowest part, at one to two weeks per module. The law was still taking shape, so our experts sometimes had to research and discuss among themselves before they could agree.</p></div>
+												</div>
+											</div>
+										</section>
+
+										<section class="rw-panel p-dev" id="rw-panel-develop" role="tabpanel" aria-labelledby="rw-tab-develop">
+											<h3><small>Develop</small>Spend where it matters</h3>
+											<div class="rw-panel-grid">
+												<div>
+													<ul>
+														<li>The graphic designer and video editor don’t wait for the final OK: they start on the parts that are already approved, and on prep work. Each developed module gets one more look before it’s done.</li>
+														<li>Video, interactions and heavy visuals take the longest. That’s where AI helps me most: I build interactive pieces in code, and create visuals and B-roll.</li>
+													</ul>
+													<p class="rw-tools"><b>Tools:</b> Articulate, Claude Code, Canva or Figma, Synthesia, Descript, ElevenLabs, Frame.io</p>
+												</div>
+												<div>
+													<div class="rw-box"><span class="rw-box-head">Startup twist</span><p>Not everything rolls. Some work is cheaper in one batch, like recording every video in one go.</p></div>
+													<div class="rw-box"><span class="rw-box-head">In the EU AI Act course</span><p>We recorded all the videos on two afternoons, back to back: one week of preparation, half a day to set up, several weeks of editing. That was a conscious trade. In exchange, we used only a few visuals and reused them, changing small parts so they felt fresh.</p></div>
+												</div>
+											</div>
+										</section>
+
+										<section class="rw-panel p-frame" id="rw-panel-implement" role="tabpanel" aria-labelledby="rw-tab-implement">
+											<h3><small>Implement</small>Pilot, then ship without shame</h3>
+											<div class="rw-panel-grid">
+												<div>
+													<ul>
+														<li>One or two people who had nothing to do with the project go through the whole course and give final feedback. At this point, there shouldn’t be any big rework: typos, the order of things, an explanation that needs rewording.</li>
+														<li>Stakeholders and experts can take a look too, if they want. Then it goes live.</li>
+													</ul>
+													<p class="rw-tools"><b>Tools:</b> the LMS (Moodle, Docebo and others)</p>
+												</div>
+												<div>
+													<div class="rw-box"><span class="rw-box-head">Startup twist</span><p>In a startup, you can’t be picky, so I take whoever has time. If I can choose, I pick someone with an eye for detail, from marketing or design. For customer enablement, I add someone who talks to customers: an account manager or someone from customer success.</p></div>
+												</div>
+											</div>
+										</section>
+
+										<section class="rw-panel p-frame" id="rw-panel-evaluate" role="tabpanel" aria-labelledby="rw-tab-evaluate">
+											<h3><small>Evaluate</small>Two scorecards</h3>
+											<div class="rw-panel-grid">
+												<div>
+													<p><b>Right after launch:</b> a post-mortem on what went well and what didn’t. <b>Two to three weeks later:</b> the evaluation, and a follow-up with the stakeholders on outcomes and KPIs.</p>
+													<p><b>Scorecard 1, the learners.</b> Did people find it and open it? That’s already half the work. After a feature launch: no rise in support tickets, and people use the feature. For internal training, I run interviews and surveys. If confidence, tool usage and productivity go up, we’ve done our job.</p>
+													<p><b>Scorecard 2, the team.</b> How fast did we deliver? How many touchpoints did we need with people whose time is valuable? How well did we handle the budget?</p>
+													<p class="rw-tools"><b>Tools:</b> interviews, surveys, ticket numbers from Support</p>
+												</div>
+												<div>
+													<div class="rw-box"><span class="rw-box-head">Startup twist</span><p>The ticket data usually belongs to Product or Customer Support, not to me. So I stay in touch with Support, and when I ask, they share how the tickets develop.</p></div>
+												</div>
+											</div>
+										</section>
+									</div>
+								</section>
+
+								<section class="rw-section" id="moving" aria-labelledby="rw-moving-title">
+									<h2 id="rw-moving-title">When the product won’t hold still</h2>
+									<p>In a startup, training often has to be ready before the feature is. So I work with what’s fixed, ask what’s still open to change, and take note of it.</p>
+									<ul>
+										<li><b>During design,</b> I focus on what’s settled and mark the passages that might change. The moving parts get done last.</li>
+										<li><b>A feature that may or may not make the release</b> gets prepared and keeps its spot in the enablement piece. If it doesn’t ship, it stays on the bench, maybe until the next release.</li>
+										<li><b>I build modular,</b> so when the UI changes, I swap the parts it affects instead of rebuilding the whole piece.</li>
+										<li><b>I keep a direct line to product and go-to-market,</b> and I sit in on product’s weekly meeting to hear about changes first-hand.</li>
+									</ul>
+									<p>If the product ships every two weeks, the format has to keep up: a Synthesia video, an explainer page, documentation, or a quick screen recording with an AI voiceover, all easy to update. Everything else points back to one source of truth in the documentation.</p>
+								</section>
+
+								<section class="rw-section" aria-labelledby="rw-no-title">
+									<h2 id="rw-no-title">Saying no</h2>
+									<p>Saying no is part of the workflow. Here are two projects where it changed the result.</p>
+									<div class="rw-nos">
+										<div class="rw-no">
+											<h3><a href="case-eu-ai-act.html">EU AI Act Essentials</a></h3>
+											<p class="rw-plan">The plan: a course that went deeper into the legal text, for everyone, with more video.</p>
+											<ul>
+												<li><b>No deep dive into legalese.</b> We stayed close to what our learners needed.</li>
+												<li><b>No “everyone”.</b> If we design for everyone, we design for no one. The course is open to anybody, but we built it for one main group, working professionals without legal expertise. Without that focus, we couldn’t have made decisions.</li>
+												<li><b>Fewer videos.</b> More would have broken our timeline and our budget.</li>
+											</ul>
+										</div>
+										<div class="rw-no">
+											<h3><a href="case-intro-to-llms.html">Intro to LLMs</a></h3>
+											<p class="rw-plan">The plan: a learning path of over eight hours, including a three-hour video.</p>
+											<p>My argument: in a company this busy, nobody has time for eight hours of material and a three-hour video on company time. I pushed until my manager agreed to a different plan:</p>
+											<ul>
+												<li>the essentials of the three-hour video became one one-hour course;</li>
+												<li>half of the remaining material was cut;</li>
+												<li>a prompt engineering course became five-minute micro-learnings, so people could pick the skill they were missing instead of sitting through another hour.</li>
+											</ul>
+											<p>In total, the material time was cut in half, and the course became more interactive and hands-on.</p>
+										</div>
+									</div>
+								</section>
+
+								<section class="rw-section" aria-labelledby="rw-ai-title">
+									<h2 id="rw-ai-title">Where AI helps, and where it doesn’t</h2>
+									<p>I use AI in every phase except one: the prose. AI writes the first draft of my scripts, and then I go in and make it human. When learners feel a machine is talking to them, they switch off. A small joke here and there and some empathy keep them listening, and AI can’t do that for me.</p>
+									<p>Where AI shines for me is building interactive pieces in code, creating visuals, and the B-roll for my videos. The interactive pieces in this portfolio, including the chart above, were built that way.</p>
+								</section>
+
+								<section class="rw-closing">
+									<p>Want to see the whole story of one project? <a href="case-eu-ai-act.html">Read the EU AI Act case study →</a></p>
+								</section>
+							</article>
+
+							<script>
+								(function () {
+									'use strict';
+									var root = document.getElementById('rw');
+									var chart = document.getElementById('rw-chart');
+									if (!root || !chart) return;
+									root.classList.add('rw-js');
+
+									var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+									var steps = [].slice.call(document.querySelectorAll('#rw-steps li'));
+									var bars = [].slice.call(chart.querySelectorAll('.rw-bar'));
+									var movers = [].slice.call(chart.querySelectorAll('[data-c]'));
+									var tabs = [].slice.call(document.querySelectorAll('#rw-tabs .rw-tab'));
+									var stepper = document.getElementById('rw-stepper');
+									var count = document.getElementById('rw-count');
+									var caption = document.getElementById('rw-caption');
+									var back = document.getElementById('rw-back');
+									var next = document.getElementById('rw-next');
+									var playhead = document.getElementById('rw-playhead');
+									var ghost = document.getElementById('rw-ghost');
+									var ghostTag = document.getElementById('rw-ghost-tag');
+									var modeBtns = [].slice.call(document.querySelectorAll('#rw .rw-toggle button'));
+									var LABEL_ROLLING = chart.getAttribute('aria-label');
+									var LABEL_CLASSIC = 'Chart of the same course in classic ADDIE, one phase at a time: all four modules are designed first, then the whole script is reviewed, redrafted, reviewed again and developed as one batch. Each batch takes as long as all four modules took in the rolling version. The first feedback comes later, every review is at full weight, and the launch moves far to the right of where the rolling version launched.';
+									var i = 0;
+									var mode = 'rolling';
+
+									/* Each moving element keeps its rolling position (from the HTML) and its classic one (data-c). */
+									movers.forEach(function (el) {
+										var c = el.getAttribute('data-c').split(',');
+										if (el.classList.contains('rw-bar')) {
+											el._pos = { rolling: [el.style.getPropertyValue('--s'), el.style.getPropertyValue('--d')], classic: c };
+										} else {
+											el._pos = { rolling: [el.style.getPropertyValue('--x')], classic: c };
+										}
+									});
+
+									function selectTab(name, focus) {
+										tabs.forEach(function (t) {
+											var on = t.getAttribute('data-tab') === name;
+											t.setAttribute('aria-selected', on ? 'true' : 'false');
+											t.tabIndex = on ? 0 : -1;
+											document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-active', on);
+											if (on && focus) t.focus();
+										});
+									}
+
+									function showStep() {
+										var n = steps.length;
+										back.disabled = i === 0;
+										next.textContent = i === n ? 'Start over' : 'Next';
+										if (i === 0) {
+											count.textContent = 'Rolling ADDIE · ' + n + ' steps';
+											caption.innerHTML = document.getElementById('rw-intro').innerHTML;
+											playhead.hidden = true;
+											chart.classList.remove('is-stepping');
+											bars.forEach(function (b) { b.classList.remove('is-now'); });
+											return;
+										}
+										var li = steps[i - 1];
+										var t = parseFloat(li.getAttribute('data-t'));
+										count.textContent = 'Step ' + i + ' of ' + n;
+										caption.innerHTML = li.innerHTML;
+										playhead.style.setProperty('--x', t);
+										playhead.hidden = false;
+										chart.classList.add('is-stepping');
+										bars.forEach(function (b) {
+											var s = parseFloat(b.style.getPropertyValue('--s'));
+											var d = parseFloat(b.style.getPropertyValue('--d'));
+											b.classList.toggle('is-now', s <= t && t < s + d);
+										});
+										selectTab(li.getAttribute('data-tab'), false);
+									}
+
+									function setMode(m) {
+										mode = m;
+										modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+										var classic = m === 'classic';
+										movers.forEach(function (el) {
+											var p = el._pos[m];
+											if (p.length === 2) { el.style.setProperty('--s', p[0]); el.style.setProperty('--d', p[1]); }
+											else el.style.setProperty('--x', p[0]);
+											/* classic: no lessons carry over between modules, so every review is at full weight */
+											if (el.hasAttribute('data-w')) el.style.setProperty('--w', classic ? '1' : el.getAttribute('data-w'));
+										});
+										ghost.hidden = !classic;
+										ghostTag.hidden = !classic;
+										chart.setAttribute('aria-label', classic ? LABEL_CLASSIC : LABEL_ROLLING);
+										stepper.classList.toggle('is-classic', classic);
+										back.parentNode.hidden = classic;
+										if (classic) {
+											count.textContent = 'Classic ADDIE';
+											caption.innerHTML = document.getElementById('rw-classic').innerHTML;
+											playhead.hidden = true;
+											chart.classList.remove('is-stepping');
+										} else {
+											showStep();
+										}
+									}
+
+									next.addEventListener('click', function () {
+										i = i === steps.length ? 0 : i + 1;
+										showStep();
+									});
+									back.addEventListener('click', function () {
+										if (i > 0) i--;
+										showStep();
+										if (back.disabled) next.focus();
+									});
+									modeBtns.forEach(function (b) {
+										b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+									});
+
+									tabs.forEach(function (t, k) {
+										t.addEventListener('click', function () { selectTab(t.getAttribute('data-tab'), false); });
+										t.addEventListener('keydown', function (e) {
+											var to = null;
+											if (e.key === 'ArrowRight') to = (k + 1) % tabs.length;
+											else if (e.key === 'ArrowLeft') to = (k - 1 + tabs.length) % tabs.length;
+											else if (e.key === 'Home') to = 0;
+											else if (e.key === 'End') to = tabs.length - 1;
+											if (to === null) return;
+											e.preventDefault();
+											selectTab(tabs[to].getAttribute('data-tab'), true);
+										});
+									});
+
+									/* Pointer shortcut: a bar opens its phase. Keyboard users get the same content through the tabs. */
+									bars.forEach(function (b) {
+										b.addEventListener('click', function () {
+											selectTab(b.getAttribute('data-tab'), false);
+											var list = document.getElementById('rw-tabs');
+											var r = list.getBoundingClientRect();
+											if (r.top < 0 || r.bottom > window.innerHeight) list.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+										});
+									});
+
+									setMode('rolling');
+								})();
+							</script>
+							<!-- ============ HOW I BUILD END ============ -->
+
+							<nav class="cs-pager" aria-label="Frameworks">
+								<a href="index.html#frameworks">← All frameworks</a>
+								<a href="framework-sme-feedback.html">Next framework: SME Feedback Framework →</a>
+							</nav>
+						</div>
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<!-- Hidden for now: contact form and social links (contact icons are in the top bar)
+							<section>
+								<h2>Get in touch</h2>
+								<form method="post" action="#">
+									<div class="fields">
+										<div class="field half">
+											<input type="text" name="name" id="name" placeholder="Name" />
+										</div>
+										<div class="field half">
+											<input type="email" name="email" id="email" placeholder="Email" />
+										</div>
+										<div class="field">
+											<textarea name="message" id="message" placeholder="Message"></textarea>
+										</div>
+									</div>
+									<ul class="actions">
+										<li><input type="submit" value="Send" class="primary" /></li>
+									</ul>
+								</form>
+							</section>
+							<section>
+								<h2>Follow</h2>
+								<ul class="icons">
+									<li><a href="#" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li>
+									<li><a href="#" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li>
+									<li><a href="#" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="#" class="icon brands style2 fa-dribbble"><span class="label">Dribbble</span></a></li>
+									<li><a href="#" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="#" class="icon brands style2 fa-500px"><span class="label">500px</span></a></li>
+									<li><a href="#" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li>
+									<li><a href="#" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
+								</ul>
+							</section>
+							-->
+							<ul class="copyright">
+								<li>&copy; Brigitta Buzinszki. All rights reserved</li><li><a href="privacy.html">Privacy</a></li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
