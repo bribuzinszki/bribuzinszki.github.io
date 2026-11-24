@@ -39,6 +39,8 @@ Page types:
 
 When adding a page, also add it to the `#menu` list in every file and, if relevant, a tile on `index.html` (tile images live in `images/tile-*.jpg`, heroes in `images/hero-*.jpg`).
 
+The homepage hero has a "Start here" block (`.hero-paths`, under the availability chips) with two reading paths: "Hiring for customer education or enablement?" (onboarding case → How I Build → SME Feedback Framework) and "Rolling out AI in your company?" (Intro to LLMs → agents course → AI recruiting scenario). When the "Teaching an AI product" blueprint goes live, it replaces the third link of the first path. Brigitta doesn't want testimonials or quotes about her work on the portfolio: leave the commented-out quote slots in the case studies empty. No project metrics on the portfolio either (since 24 Nov): no learner counts, completion rates, ratings or before/after numbers in any case study. They're CV-only, and all case studies are treated the same. Official public figures (e.g. KI-Campus' "Top Newcomer 2025" and the platform's size) and project facts (course length, timeline, team) are fine.
+
 ## Privacy
 
 The site sets no cookies, runs no analytics and loads nothing from other servers; the font (Source Sans Pro) is self-hosted in `assets/webfonts/` with `@font-face` rules at the top of `main.css` / `main.scss`. Keep it that way, or update `privacy.html` in the same change:
