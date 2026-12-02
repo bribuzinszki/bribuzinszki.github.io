@@ -98,6 +98,15 @@
 			margin: 0;
 		}
 
+		// Official job title under the project role in "My role"
+		.cs-title {
+			display: block;
+			margin-top: 0.35em;
+			font-size: 0.85em;
+			line-height: 1.5;
+			color: #6e6e6e;
+		}
+
 		@include breakpoint('<=medium') {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
