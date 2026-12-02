@@ -248,10 +248,20 @@ input, select, textarea {
 	h2, h3, h4, h5, h6 {
 		font-weight: 900;
 		line-height: 1.5;
-		margin: 0 0 2em 0;
+		margin: 0 0 0.85em 0;
 		text-transform: uppercase;
 		letter-spacing: 0.35em;
 	}
+
+	/* A heading sits close to its own text and further from the text before it.
+	   Only after running text (paragraphs, lists, quotes, tables), so headings inside cards and widgets keep their spacing. */
+		:is(p, ul, ol, dl, blockquote, table, pre, figure) + :is(h2, h3, h4, h5, h6) {
+			margin-top: 2.75em;
+		}
+
+		h2 + :is(h3, h4), h3 + h4 {
+			margin-top: 1.5em;
+		}
 
 		h2 a, h3 a, h4 a, h5 a, h6 a {
 			color: inherit;
@@ -3709,6 +3719,15 @@ input, select, textarea {
 
 		.cs-facts dd {
 			margin: 0;
+		}
+
+		/* Official job title under the project role in "My role" */
+		.cs-facts .cs-title {
+			display: block;
+			margin-top: 0.35em;
+			font-size: 0.85em;
+			line-height: 1.5;
+			color: #6e6e6e;
 		}
 
 	.cs-pager {
