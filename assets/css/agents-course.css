@@ -91,6 +91,12 @@
 
 /* Module header */
 #tz .tz-mhead { max-width: 46em; margin-top: 3.5em; }
+/* Header art: a small decorative illustration beside the title and lead, in the cover's style (320×240 inline SVG,
+   dotted panel, Taskzilla rising from the bottom edge). The text column keeps the old reading width. */
+#tz .tz-mhead.has-art { max-width: 65em; }
+#tz .tz-mhead-top { display: grid; grid-template-columns: minmax(0, 46em) 16em; gap: 3em; align-items: center; }
+#tz .tz-mart { border: 1px solid var(--tz-line); border-radius: var(--tz-radius); overflow: hidden; }
+#tz .tz-mart svg { display: block; width: 100%; height: auto; }
 #tz .tz-meta { margin-top: 1em; font-size: 0.9em; color: var(--tz-fg-light); }
 #tz .tz-outcomes { margin-top: 2.5em; }
 #tz .tz-outcomes ul { margin-top: 0.75em; }
@@ -478,6 +484,7 @@
 	#tz .tz-band { padding: 2.5em 2em 2.75em; }
 }
 @media screen and (max-width: 980px) {
+	#tz .tz-mhead-top { grid-template-columns: minmax(0, 1fr) 13em; gap: 2em; }
 	#tz .tz-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
 	#tz .tz-toc { position: static; margin-top: 2.5em; padding: 1em 1.25em; border: 1px solid var(--tz-border); border-radius: var(--tz-radius); }
 	#tz .tz-toc summary { margin: 0; cursor: pointer; }
@@ -496,6 +503,9 @@
 	#tz .tz-gates li { padding-left: 2.4em; }
 	#tz h1 { font-size: 2.1em; }
 	#tz .tz-lead { font-size: 1.15em; }
+	/* Phones: the art moves above the kicker, smaller, so the title stays near the top */
+	#tz .tz-mhead-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	#tz .tz-mart { order: -1; width: 100%; max-width: 13em; margin-bottom: 1.5em; }
 	#tz .tz-h { font-size: 1.6em; }
 	#tz .tz-h2 { font-size: 1.4em; }
 	#tz .tz-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
