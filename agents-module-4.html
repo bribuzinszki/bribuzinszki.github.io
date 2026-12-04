@@ -112,11 +112,33 @@
 								</ol>
 
 								<!-- Module header -->
-								<header class="tz-mhead">
-									<span class="tz-kicker">Module 4 &middot; Thursday</span>
-									<h1>Set the boundaries</h1>
-									<p class="tz-lead">Ana&rsquo;s own agent nearly emailed 14 clients, and a stranger&rsquo;s email was steering it. Help Marina decide what Ops Agent can see and do, where it has to ask, and who else is trying to give it orders.</p>
-									<p class="tz-meta">About 15 minutes &middot; 4 activities &middot; Builds part 4 of 5 of your agent</p>
+								<header class="tz-mhead has-art">
+									<div class="tz-mhead-top">
+										<div class="tz-mhead-text">
+											<span class="tz-kicker">Module 4 &middot; Thursday</span>
+											<h1>Set the boundaries</h1>
+											<p class="tz-lead">Ana&rsquo;s own agent nearly emailed 14 clients, and a stranger&rsquo;s email was steering it. Help Marina decide what Ops Agent can see and do, where it has to ask, and who else is trying to give it orders.</p>
+											<p class="tz-meta">About 15 minutes &middot; 4 activities &middot; Builds part 4 of 5 of your agent</p>
+										</div>
+										<!-- Header art, decorative (the title and lead say it): one key inside a dotted box: only the access a task needs. One whole object on the cover's dotted panel. -->
+										<div class="tz-mart" aria-hidden="true">
+											<svg viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+												<defs>
+													<pattern id="tz-mart-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+														<circle cx="10" cy="10" r="1.2" fill="#e1e1e1"/>
+													</pattern>
+												</defs>
+												<rect width="320" height="240" fill="#f6f6f6"/>
+												<rect width="320" height="240" fill="url(#tz-mart-dots)"/>
+												<circle cx="160" cy="120" r="92" fill="#ffffff"/>
+												<rect x="104" y="64" width="112" height="112" rx="10" fill="#ffffff" stroke="#277166" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"/>
+												<g transform="translate(160 120) rotate(-40)" fill="none" stroke="#c2335b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+													<circle cx="-22" cy="0" r="13"/>
+													<path d="M-9 0H32M20 0v11M30 0v8"/>
+												</g>
+											</svg>
+										</div>
+									</div>
 									<div class="tz-outcomes">
 										<span class="tz-eyebrow">By the end of this module you can</span>
 										<ul>
@@ -321,12 +343,12 @@
 												<div class="tz-msg">
 													<span class="tz-avatar is-pink" aria-hidden="true">M</span>
 													<span class="tz-who">Marina <small>next to Ana</small></span>
-													<p>When you&rsquo;re on holiday and a neighbour waters your plants, what do you give them?</p>
+													<p>When you&rsquo;re on holiday and a neighbour waters your plants, what do you give them? The key to the front door, or all the keys you have, including the safe?</p>
 												</div>
 												<div class="tz-msg">
 													<span class="tz-avatar is-dark" aria-hidden="true">A</span>
 													<span class="tz-who">Ana <small>after a moment</small></span>
-													<p>The front-door key. Not the key to the safe. And I gave my agent the whole finance drive.</p>
+													<p>The front-door key&hellip; I shouldn&rsquo;t have given my agent the whole finance drive.</p>
 												</div>
 											</div>
 											<p class="tz-narr tz-gap">Marina nods. &ldquo;Let&rsquo;s go back through what I found. What would have stopped each one?&rdquo;</p>
@@ -336,7 +358,7 @@
 												<ul class="tz-rows" id="tz-trace-rows"></ul>
 												<p class="tz-fb tz-summary" id="tz-trace-sum" aria-live="polite"></p>
 											</div>
-											<p class="tz-narr tz-gap">That&rsquo;s what Marina writes on the whiteboard: an agent&rsquo;s access isn&rsquo;t a switch, on or off. It&rsquo;s three dials.</p>
+											<p class="tz-narr tz-gap">Marina summarises it for Ana like this: &ldquo;An agent&rsquo;s access isn&rsquo;t a switch, on or off. It&rsquo;s three dials.&rdquo;</p>
 											<div class="tz-visual tz-board">
 												<span class="tz-eyebrow">Three dials</span>
 												<ol>
@@ -388,7 +410,7 @@
 												<div class="tz-actions"><button type="button" class="tz-btn is-ghost" id="tz-trio-check" disabled>Check</button></div>
 												<p class="tz-fb" id="tz-trio-fb" aria-live="polite"></p>
 											</div>
-											<p class="tz-narr tz-gap">Lucas draws it on the whiteboard: together, those three make the <b>risky trio</b>.</p>
+											<p class="tz-narr tz-gap">Lucas sums it up: together, those three make the <b>risky trio</b>.</p>
 											<ol class="tz-visual tz-trio" aria-label="The risky trio">
 												<li><span class="tz-part-num">1</span><b>It sees private data.</b><small>Ana&rsquo;s agent: <b>the whole finance drive</b>, salaries included</small></li>
 												<li><span class="tz-part-num">2</span><b>It reads content from outside,</b> such as emails, shared files or web pages.<small>Ana&rsquo;s agent: <b>every email in the finance drive</b></small></li>
