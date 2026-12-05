@@ -314,15 +314,15 @@
 								<hr class="major" />
 
 								<h2 id="story">Why I made this</h2>
-								<p>I built myself a job radar: a Python script that reads job boards and scores the postings against what I'm looking for. The first version read the boards one at a time. A full run took roughly two to three hours for about 1,000 sources.</p>
+								<p>I built myself a job radar: a Python script that reads job boards and scores the postings against what I'm looking for. The first version read the boards one at a time. A full run took around three hours for 1,700 sources.</p>
 
 								<!-- The radar's first version, simplified from its code (fetch.py in the first commit): a source list, a loop that reads one source after another, the rule checks, the cards. No data from the radar. -->
 								<figure class="ws-widget ws-arch-fig" aria-labelledby="ws-arch-h">
 									<span class="ws-eyebrow">Simplified</span>
 									<h3 id="ws-arch-h">How the first version of my radar worked</h3>
 									<ol class="ws-arch">
-										<li class="ws-arch-step"><span class="ws-arch-n">1</span><b>A list of sources</b><span>About 1,000 company career pages and job sites.</span></li>
-										<li class="ws-arch-step is-loop"><span class="ws-arch-n">2</span><b>Read each source</b><span>Ask the website for its postings, wait for the answer, read it. Then the next source.</span><span class="ws-arch-loop">One after another, about 1,000 times</span></li>
+										<li class="ws-arch-step"><span class="ws-arch-n">1</span><b>A list of sources</b><span>About 1,700 company career pages and job sites.</span></li>
+										<li class="ws-arch-step is-loop"><span class="ws-arch-n">2</span><b>Read each source</b><span>Ask the website for its postings, wait for the answer, read it. Then the next source.</span><span class="ws-arch-loop">One after another, about 1,700 times</span></li>
 										<li class="ws-arch-step"><span class="ws-arch-n">3</span><b>Check every posting</b><span>Skip duplicates and ones I've already seen. Keep the right kind of role, recent, and open to where I live.</span></li>
 										<li class="ws-arch-step"><span class="ws-arch-n">4</span><b>Save the matches</b><span>Short cards on my radar page, ready to read.</span></li>
 									</ol>
@@ -582,7 +582,7 @@ python3 step1_slow.py</code></pre>
 										<li><strong>This page is a preview, and not a simulation pretending to be real.</strong> Python in the browser has no real threads or processes, so the page replays timings I measured instead. The fetch timeline is drawn from the lab's own delays, and matches the measured runs.</li>
 									</ul>
 									<h3>Honesty note</h3>
-									<p>The timings on this page come from runs on my M4 Mac on 4 December 2026. Yours will differ; the pattern won't. The radar's old run time is from memory, not a measurement.</p>
+									<p>The timings on this page come from runs on my M4 Mac on 4 December 2026. Yours will differ; the pattern won't. The radar's old run time is a rough figure from my own runs, not a benchmark.</p>
 								</section>
 
 							</div>
