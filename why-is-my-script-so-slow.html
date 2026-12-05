@@ -1,0 +1,885 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Why Is My Script So Slow? · Brigitta Buzinszki</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="A code-along for people who build with AI coding assistants: find out whether a slow Python script is waiting or computing, pick threads or processes, break the fast version on purpose, and review what your assistant writes." />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Brigitta Buzinszki" />
+		<meta property="og:title" content="Why Is My Script So Slow? · Brigitta Buzinszki" />
+		<meta property="og:description" content="A code-along for vibe coders: waiting or computing, threads or processes, and three ways fast code goes wrong." />
+		<meta property="og:url" content="https://bribuzinszki.github.io/why-is-my-script-so-slow.html" />
+		<meta property="og:locale" content="en_GB" />
+		<meta property="og:image" content="https://bribuzinszki.github.io/images/og-image.png?v=2" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="images/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+		<link rel="icon" href="images/logo.svg?v=2" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<div class="inner">
+
+							<!-- Logo -->
+								<a href="index.html" class="logo">
+									<span class="symbol"><img src="images/logo.svg" alt="" /></span><span class="title">Brigitta Buzinszki</span>
+								</a>
+
+							<!-- Nav -->
+								<nav>
+									<ul>
+										<li><a href="#menu">Menu</a></li>
+									</ul>
+								</nav>
+
+							<!-- Contact (scrolls with the page, unlike the fixed Menu button) -->
+								<ul class="contact-icons">
+									<li><a href="mailto:b.buzinszki@gmail.com" class="icon solid fa-envelope" aria-label="Email"><span class="label">Email</span></a></li>
+									<li><a href="https://www.linkedin.com/in/brigitta-buzinszki-946b92165/" class="icon brands fa-linkedin-in" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
+								</ul>
+
+						</div>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<h2>Menu</h2>
+						<ul>
+							<li><a href="index.html">Home</a></li>
+							<li>
+								<a href="index.html#case-studies">Case Studies</a>
+								<ul>
+									<li><a href="case-technical-onboarding.html">Technical Onboarding as a Test Bench</a></li>
+									<li><a href="case-intro-to-llms.html">Intro to LLMs</a></li>
+									<li><a href="case-eu-ai-act.html">EU AI Act Essentials</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="index.html#try-it">Try It Yourself</a>
+								<ul>
+									<li class="menu-group">Hands-on with code</li>
+									<li><a href="why-is-my-script-so-slow.html">Why Is My Script So Slow?</a></li>
+									<li class="menu-group">No code needed</li>
+									<li><a href="agents-course.html">Working with AI Agents</a></li>
+									<li><a href="ai-recruiting-scenario.html">AI in Recruiting: Two Countries</a></li>
+									<li><a href="sell-this-banana.html">Sell this Banana</a></li>
+									<li><a href="inference-exercise.html">Inference</a></li>
+									<li><a href="rag-exercise.html">Grounding AI with RAG</a></li>
+									<li><a href="maliciousagents.html">ARTEX: When Security Agents Change Sides</a></li>
+									<li><a href="eu-ai-act-high-risk.html">EU AI Act: High Risk Applications</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="index.html#frameworks">Field-Tested Frameworks</a>
+								<ul>
+									<li><a href="how-i-build.html">How I Build in Startups</a></li>
+									<li><a href="framework-sme-feedback.html">SME Feedback Framework</a></li>
+									<li><a href="framework-sme-replies.html">How I Get SMEs to Reply</a></li>
+								</ul>
+							</li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" role="main">
+						<div class="inner">
+
+							<!-- ============ WHY IS MY SCRIPT SO SLOW START (styles and script inline, everything scoped under #ws-module with --ws-* tokens). The full lesson is the repo why-is-my-script-so-slow; every number on this page was measured with it on my M4 Mac (4 Dec 2026). Nothing is stored in the browser. ============ -->
+							<style>
+								#ws-module {
+									--ws-fg: #585858;
+									--ws-fg-bold: #3c3b3b;
+									--ws-fg-light: #6e6e6e;
+									--ws-bg: #ffffff;
+									--ws-bg-alt: #f6f6f6;
+									--ws-dark: #333333;
+									--ws-border: #c9c9c9;
+									--ws-pink: #c2335b;
+									--ws-blue: #0c6ea7;
+									--ws-teal: #277166;
+									--ws-amber: #9a6a00;
+									--ws-radius: 4px;
+									--ws-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+								}
+								#ws-module .ws-hero { display: flex; align-items: center; gap: 2em; }
+								#ws-module .ws-hero-text { flex: 1 1 auto; min-width: 0; }
+								#ws-module .ws-hero-art { flex: 0 0 150px; margin: 0 0 2em 0; }
+								#ws-module .ws-hero-art svg { display: block; width: 100%; height: auto; }
+								#ws-module .ws-kicker { display: block; margin-bottom: 0.6em; font-size: 0.75em; font-weight: 900; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ws-fg-light); }
+								#ws-module .ws-aside {
+									margin: 1.5em 0; padding: 0.9em 1.1em; border-left: 4px solid var(--ws-border);
+									background: var(--ws-bg-alt); border-radius: 0 var(--ws-radius) var(--ws-radius) 0; font-size: 0.95em;
+								}
+								#ws-module p code, #ws-module li code { white-space: nowrap; }
+								#ws-module .ws-aside p { margin-bottom: 0.8em; }
+								/* Box titles in the style of her visuals (Ignition Week): dark label, white bold monospace caps, ">_" prompt */
+								#ws-module .ws-aside p.ws-tag {
+									display: inline-block; margin: 0 0 0.8em; padding: 0.35em 0.75em; border-radius: var(--ws-radius);
+									background: #3c3b3b; color: #ffffff; font-family: var(--ws-mono); font-size: 0.78em; font-weight: 700;
+									letter-spacing: 0.03em; line-height: 1.4; text-transform: uppercase;
+								}
+								#ws-module .ws-aside p:last-child { margin-bottom: 0; }
+								#ws-module code { font-family: var(--ws-mono); font-size: 0.88em; background: rgba(0,0,0,0.05); padding: 0.1em 0.3em; border-radius: 3px; border: 0; }
+								#ws-module pre.ws-term {
+									margin: 0 0 2em 0; padding: 0.8em 1em; background: var(--ws-dark); color: #e9e9e9; border-radius: var(--ws-radius);
+									font-family: var(--ws-mono); font-size: 0.82em; line-height: 1.6; overflow-x: auto; white-space: pre;
+								}
+								#ws-module pre code { display: inline; background: none; border: 0; margin: 0; padding: 0; font-size: 1em; line-height: inherit; color: inherit; }
+
+								/* ---- Widgets ---- */
+								#ws-module .ws-widget {
+									font-family: 'Source Sans Pro', Helvetica, sans-serif;
+									font-weight: 300; line-height: 1.6; letter-spacing: normal; text-align: left;
+									color: var(--ws-fg); background: var(--ws-bg-alt);
+									border: 1px solid var(--ws-border); border-radius: var(--ws-radius);
+									padding: 1.3em 1.4em; margin: 1.8em 0 2.4em 0;
+								}
+								#ws-module .ws-widget *, #ws-module .ws-widget *::before, #ws-module .ws-widget *::after { box-sizing: border-box; }
+								/* Low-specificity reset of the template's p/h3/ul/li styles inside widgets, so every #ws-module .ws-x rule wins over it. */
+								#ws-module :where(.ws-widget) :where(p, h3, ul, ol, li, table, thead, tbody, tr, th, td) {
+									margin: 0; padding: 0; font: inherit; color: inherit; list-style: none; letter-spacing: normal; text-transform: none; border: 0; background: none;
+								}
+								#ws-module .ws-widget b, #ws-module .ws-widget strong { font-weight: 700; color: var(--ws-fg-bold); }
+								#ws-module button { all: unset; box-sizing: border-box; font-family: inherit; }
+								#ws-module .ws-widget [hidden] { display: none !important; }
+								#ws-module :focus-visible { outline: 2px solid var(--ws-pink); outline-offset: 2px; border-radius: 2px; }
+								#ws-module .ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+								#ws-module .ws-eyebrow { display: block; font-size: 0.68em; font-weight: 900; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ws-fg-light); margin-bottom: 0.3em; }
+								#ws-module .ws-widget h3 { font-size: 1.1em; font-weight: 700; color: var(--ws-fg-bold); margin-bottom: 0.2em; }
+								#ws-module .ws-lead { margin-bottom: 1.1em; }
+								#ws-module .ws-hint { margin-top: 0.8em; font-size: 0.88em; color: var(--ws-fg-light); }
+
+								#ws-module .ws-btn {
+									display: inline-flex; align-items: center; gap: 0.4em; cursor: pointer;
+									padding: 0.5em 1em; border-radius: var(--ws-radius); font-weight: 600; font-size: 0.95em;
+									color: #ffffff !important; background: var(--ws-dark); transition: background 0.15s, opacity 0.15s;
+								}
+								#ws-module .ws-btn:hover:not(:disabled) { background: #000; }
+								#ws-module .ws-btn.is-ghost { color: var(--ws-fg-bold) !important; background: var(--ws-bg); box-shadow: inset 0 0 0 1px var(--ws-border); }
+								#ws-module .ws-btn.is-ghost:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ws-pink); }
+								#ws-module .ws-btn:disabled { opacity: 0.4; cursor: default; }
+								#ws-module .ws-controls { display: flex; flex-wrap: wrap; gap: 0.5em 0.8em; align-items: center; margin: 0.4em 0 1em; }
+								#ws-module .ws-flabel { font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ws-fg-light); }
+								#ws-module .ws-seg { display: inline-flex; border: 1px solid var(--ws-border); border-radius: var(--ws-radius); overflow: hidden; background: var(--ws-bg); }
+								#ws-module .ws-seg button { padding: 0.45em 0.9em; cursor: pointer; font-size: 0.9em; font-weight: 600; color: var(--ws-fg) !important; }
+								#ws-module .ws-seg button + button { border-left: 1px solid var(--ws-border); }
+								#ws-module .ws-seg button[aria-pressed="true"] { background: var(--ws-dark); color: #fff !important; }
+
+								/* The radar's first version: four steps in a row, arrows between them (down arrows on phones) */
+								#ws-module .ws-arch-fig { margin-top: 0.4em; }
+								#ws-module .ws-arch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8em; margin-top: 0.9em; }
+								#ws-module .ws-arch-step {
+									position: relative; display: flex; flex-direction: column; gap: 0.3em; padding: 0.8em 0.9em;
+									background: var(--ws-bg); border-radius: var(--ws-radius); box-shadow: inset 0 0 0 1px var(--ws-border); font-size: 0.9em; line-height: 1.45;
+								}
+								#ws-module .ws-arch-step + .ws-arch-step::before {
+									content: "\2192"; position: absolute; left: -1.35em; top: 50%; transform: translateY(-50%);
+									font-size: 1.2em; font-weight: 700; color: var(--ws-fg-light);
+								}
+								#ws-module .ws-arch-step.is-loop { box-shadow: inset 0 0 0 2px var(--ws-teal); }
+								#ws-module .ws-arch-n { font-size: 0.75em; font-weight: 900; letter-spacing: 0.15em; color: var(--ws-fg-light); }
+								#ws-module .ws-arch-loop { margin-top: auto; padding-top: 0.4em; font-size: 0.88em; font-weight: 700; color: var(--ws-teal); }
+								#ws-module .ws-arch-loop::before { content: "\21BB  "; }
+
+								/* Widget 1: waiting or computing? */
+								#ws-module .ws-diag { display: grid; gap: 0.8em; }
+								#ws-module .ws-diag-row { background: var(--ws-bg); border-radius: var(--ws-radius); box-shadow: inset 0 0 0 1px var(--ws-border); padding: 0.8em 1em; }
+								#ws-module .ws-diag-line { font-family: var(--ws-mono); font-size: 0.85em; color: var(--ws-fg-bold); margin-bottom: 0.6em; overflow-wrap: anywhere; }
+								#ws-module .ws-diag-q { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; }
+								#ws-module .ws-diag-q .ws-btn { font-size: 0.88em; padding: 0.4em 0.9em; }
+								#ws-module .ws-btn.is-right { background: var(--ws-teal); box-shadow: none; color: #fff !important; }
+								#ws-module .ws-btn.is-wrong { background: var(--ws-bg); box-shadow: inset 0 0 0 2px var(--ws-pink); color: var(--ws-pink) !important; }
+								#ws-module .ws-feedback { margin-top: 0.6em; font-size: 0.92em; }
+								#ws-module .ws-feedback b { color: var(--ws-teal); }
+								#ws-module .ws-feedback.is-wrong b { color: var(--ws-pink); }
+
+								/* Widget 2: fetching timeline */
+								#ws-module .ws-tl { position: relative; background: var(--ws-bg); border-radius: var(--ws-radius); box-shadow: inset 0 0 0 1px var(--ws-border); padding: 0.8em 1em 0.4em; }
+								#ws-module .ws-tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3em 1em; align-items: baseline; margin-bottom: 0.6em; }
+								#ws-module .ws-tl-clock { font-family: var(--ws-mono); font-size: 1.5em; font-weight: 700; color: var(--ws-fg-bold); }
+								#ws-module .ws-tl-count { font-size: 0.9em; }
+								#ws-module .ws-lanes { position: relative; height: 13em; display: flex; flex-direction: column; gap: 2px; }
+								#ws-module .ws-lane { position: relative; flex: 1 1 0; min-height: 3px; background: rgba(0,0,0,0.03); border-radius: 2px; }
+								#ws-module .ws-bar { position: absolute; top: 0; bottom: 0; width: 0; background: var(--ws-teal); border-radius: 2px; box-shadow: inset -2px 0 0 var(--ws-bg); }
+								#ws-module .ws-bar.is-refused { background: var(--ws-pink); min-width: 5px; }
+								#ws-module .ws-playhead { position: absolute; top: -0.2em; bottom: -0.2em; left: 0; width: 2px; background: var(--ws-dark); opacity: 0; }
+								#ws-module .ws-axis { position: relative; height: 1.6em; margin-top: 0.3em; font-size: 0.75em; color: var(--ws-fg-light); }
+								#ws-module .ws-axis span { position: absolute; transform: translateX(-50%); }
+								#ws-module .ws-axis span:first-child { transform: none; }
+								#ws-module .ws-legend { display: flex; flex-wrap: wrap; gap: 0.3em 1.2em; margin-top: 0.4em; font-size: 0.82em; color: var(--ws-fg-light); }
+								#ws-module .ws-key { display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.35em; vertical-align: -0.1em; border-radius: 2px; background: var(--ws-teal); }
+								#ws-module .ws-key.is-refused { background: var(--ws-pink); }
+								#ws-module .ws-result { margin-top: 0.9em; min-height: 3.2em; font-size: 0.95em; }
+								#ws-module .ws-result b.is-bad { color: var(--ws-pink); }
+								#ws-module .ws-code { margin-top: 1em; }
+								#ws-module .ws-code pre {
+									margin: 0; padding: 0.7em 0.9em; background: var(--ws-dark); color: #d9d9d9; border-radius: var(--ws-radius);
+									font-family: var(--ws-mono); font-size: 0.8em; line-height: 1.55; overflow-x: auto; white-space: pre;
+								}
+								#ws-module .ws-code .ln-new { color: #7bd0c1; }
+								#ws-module .ws-code .ln-bad { color: #ff9eb6; }
+								#ws-module .ws-code .ln-dim { color: #9a9a9a; }
+
+								/* Widget 3: scoring race */
+								#ws-module .ws-race { display: grid; gap: 0.7em; }
+								#ws-module .ws-runner { background: var(--ws-bg); border-radius: var(--ws-radius); box-shadow: inset 0 0 0 1px var(--ws-border); padding: 0.7em 0.9em; }
+								#ws-module .ws-runner-top { display: flex; justify-content: space-between; gap: 1em; align-items: baseline; margin-bottom: 0.45em; }
+								#ws-module .ws-runner-name { font-weight: 700; color: var(--ws-fg-bold); }
+								#ws-module .ws-runner-time { font-family: var(--ws-mono); font-size: 0.9em; color: var(--ws-fg-bold); white-space: nowrap; }
+								#ws-module .ws-track { height: 0.7em; background: rgba(0,0,0,0.06); border-radius: 999px; overflow: hidden; }
+								#ws-module .ws-fill { height: 100%; width: 0; background: var(--ws-blue); border-radius: 999px; }
+								#ws-module .ws-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 0.55em; font-size: 0.8em; color: var(--ws-fg-light); }
+								#ws-module .ws-chip { width: 1.1em; height: 1.1em; border-radius: 3px; background: rgba(0,0,0,0.08); transition: background 0.08s; }
+								#ws-module .ws-chip.is-on { background: var(--ws-blue); }
+								#ws-module .ws-chips .ws-chips-label { margin-left: 0.5em; }
+
+								/* Widget 4: lost saves */
+								#ws-module .ws-save-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 0.9em; }
+								#ws-module .ws-save-table th { text-align: left; font-size: 0.8em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ws-fg-light); padding: 0 0.6em 0.2em; }
+								#ws-module .ws-save-table td { background: var(--ws-bg); padding: 0.5em 0.6em; vertical-align: top; }
+								#ws-module .ws-save-table td:first-child { border-radius: var(--ws-radius) 0 0 var(--ws-radius); width: 2em; font-weight: 700; color: var(--ws-fg-light); }
+								#ws-module .ws-save-table td:last-child { border-radius: 0 var(--ws-radius) var(--ws-radius) 0; font-family: var(--ws-mono); font-size: 0.92em; color: var(--ws-fg-bold); }
+								#ws-module .ws-save-table tr.is-now td { box-shadow: inset 0 2px 0 var(--ws-blue), inset 0 -2px 0 var(--ws-blue); }
+								#ws-module .ws-save-table tr.is-now td:first-child { box-shadow: inset 2px 2px 0 var(--ws-blue), inset 0 -2px 0 var(--ws-blue); }
+								#ws-module .ws-save-table tr.is-now td:last-child { box-shadow: inset -2px 2px 0 var(--ws-blue), inset 0 -2px 0 var(--ws-blue); }
+								#ws-module .ws-save-table tr.is-loss td:last-child { color: var(--ws-pink); }
+								#ws-module .ws-save-table .ws-gone { text-decoration: line-through; color: var(--ws-pink); }
+								#ws-module .ws-save-table .ws-ok { color: var(--ws-teal); font-weight: 700; }
+								#ws-module .ws-save-note { margin-top: 0.9em; min-height: 2.6em; font-size: 0.95em; }
+
+								/* Prompt block */
+								#ws-module .ws-prompt pre {
+									margin: 0; padding: 0.8em 1em; background: var(--ws-bg); color: var(--ws-fg-bold); border-radius: var(--ws-radius); box-shadow: inset 0 0 0 1px var(--ws-border);
+									font-family: var(--ws-mono); font-size: 0.8em; line-height: 1.55; white-space: pre-wrap; max-height: 18em; overflow-y: auto;
+								}
+								#ws-module .ws-copied { font-size: 0.88em; color: var(--ws-teal); }
+
+								@media screen and (max-width: 736px) {
+									#ws-module .ws-hero { flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+									#ws-module .ws-hero-art { flex-basis: auto; width: 96px; margin-bottom: 1em; }
+									#ws-module .ws-widget { padding: 1em; }
+									#ws-module .ws-lanes { height: 11em; }
+									#ws-module .ws-arch { grid-template-columns: minmax(0, 1fr); gap: 1.6em; }
+									#ws-module .ws-arch-step + .ws-arch-step::before { content: "\2193"; left: 50%; top: -1.35em; transform: translateX(-50%); }
+								}
+								@media (prefers-reduced-motion: reduce) {
+									#ws-module .ws-chip { transition: none; }
+								}
+							</style>
+
+							<div id="ws-module">
+
+								<div class="ws-hero">
+									<div class="ws-hero-text">
+										<span class="ws-kicker">Code-along · 45 min · Python</span>
+										<h1>Why Is My Script So Slow?</h1>
+									</div>
+									<!-- A stopwatch with two hands: the long one for the clock on the wall, the short one for CPU time. The lesson's whole idea is comparing the two. Decorative. -->
+									<figure class="ws-hero-art" aria-hidden="true">
+										<svg viewBox="0 0 120 120">
+											<rect x="52" y="6" width="16" height="9" rx="2" fill="#333333" />
+											<rect x="56" y="14" width="8" height="8" fill="#333333" />
+											<rect x="88" y="20" width="9" height="7" rx="2" fill="#333333" transform="rotate(45 92.5 23.5)" />
+											<circle cx="60" cy="68" r="44" fill="#ffffff" stroke="#333333" stroke-width="6" />
+											<g stroke="#c9c9c9" stroke-width="3" stroke-linecap="round">
+												<line x1="60" y1="31" x2="60" y2="37" /><line x1="97" y1="68" x2="91" y2="68" /><line x1="60" y1="105" x2="60" y2="99" /><line x1="23" y1="68" x2="29" y2="68" />
+											</g>
+											<line x1="60" y1="68" x2="84" y2="44" stroke="#c2335b" stroke-width="4" stroke-linecap="round" />
+											<line x1="60" y1="68" x2="60" y2="52" stroke="#277166" stroke-width="5" stroke-linecap="round" />
+											<circle cx="60" cy="68" r="4.5" fill="#333333" />
+										</svg>
+									</figure>
+								</div>
+
+								<p>You built a script with your AI assistant. It works. It's also slow, so you ask the assistant to "make it faster".</p>
+								<p>Your assistant either goes ahead and does "make it faster", or it gives you some options for making it faster, and they're full of words like <em>threads</em>, <em>pools</em> and <em>workers</em>. Now it wants you to decide which approach to take.</p>
+								<p>But you have no idea how to decide on the approach, or how to check whether the architecture that was built was the right choice. Is your script now actually faster? Did anything break in the process?</p>
+								<p>This page is a five-minute preview of a hands-on lesson that will help you evaluate your situation and make that decision.</p>
+								<p>It's for people who build with AI assistants but might not be fluent in reading or writing code. The full lesson is a small repo you run on your laptop, in about 45 minutes, with nothing to install and nothing to pay.</p>
+
+								<hr class="major" />
+
+								<h2 id="story">Why I made this</h2>
+								<p>I built myself a job radar: a Python script that reads job boards and scores the postings against what I'm looking for. The first version read the boards one at a time. A full run took roughly two to three hours for about 1,000 sources.</p>
+
+								<!-- The radar's first version, simplified from its code (fetch.py in the first commit): a source list, a loop that reads one source after another, the rule checks, the cards. No data from the radar. -->
+								<figure class="ws-widget ws-arch-fig" aria-labelledby="ws-arch-h">
+									<span class="ws-eyebrow">Simplified</span>
+									<h3 id="ws-arch-h">How the first version of my radar worked</h3>
+									<ol class="ws-arch">
+										<li class="ws-arch-step"><span class="ws-arch-n">1</span><b>A list of sources</b><span>About 1,000 company career pages and job sites.</span></li>
+										<li class="ws-arch-step is-loop"><span class="ws-arch-n">2</span><b>Read each source</b><span>Ask the website for its postings, wait for the answer, read it. Then the next source.</span><span class="ws-arch-loop">One after another, about 1,000 times</span></li>
+										<li class="ws-arch-step"><span class="ws-arch-n">3</span><b>Check every posting</b><span>Skip duplicates and ones I've already seen. Keep the right kind of role, recent, and open to where I live.</span></li>
+										<li class="ws-arch-step"><span class="ws-arch-n">4</span><b>Save the matches</b><span>Short cards on my radar page, ready to read.</span></li>
+									</ol>
+								</figure>
+
+								<p>We might all agree that a three-hour run time was anything but ideal. I had to "make it faster".</p>
+								<p>The first step towards the fix was knowing <em>what kind of slow</em> my script was. Contrary to my belief, the radar wasn't busy for those three hours. It was mostly idling around, waiting for websites to answer, which is a different problem from a script that's busy computing, with a different fix.</p>
+								<p>The lesson rebuilds that journey with a fake job-board server on your own computer: 40 made-up boards, 1,000 made-up postings, the same on every run.</p>
+
+								<hr class="major" />
+
+								<h2 id="measure">1. Measure before you fix</h2>
+								<p>The slow script does two things: it fetches every board, one at a time, then it scores every posting, one at a time. A tiny stopwatch prints two clocks for each part: <strong>the clock on the wall</strong> (how long you sat there) and <strong>CPU time</strong> (how long the processor actually worked for your script).</p>
+
+								<div class="ws-widget" id="ws-diag" aria-labelledby="ws-diag-h">
+									<span class="ws-eyebrow">Your turn</span>
+									<h3 id="ws-diag-h">Waiting or computing?</h3>
+									<p class="ws-lead">Here's what the stopwatch printed. For each part, was the script mostly waiting, or mostly computing?</p>
+									<div class="ws-diag">
+										<div class="ws-diag-row" data-answer="waiting">
+											<p class="ws-diag-line">Fetching: 20.2 s on the clock, 0.1 s of CPU work</p>
+											<div class="ws-diag-q" role="group" aria-label="Fetching: waiting or computing?">
+												<button type="button" class="ws-btn is-ghost" data-pick="waiting">Waiting</button>
+												<button type="button" class="ws-btn is-ghost" data-pick="computing">Computing</button>
+											</div>
+											<p class="ws-feedback" aria-live="polite"></p>
+										</div>
+										<div class="ws-diag-row" data-answer="computing">
+											<p class="ws-diag-line">Scoring: 7.4 s on the clock, 7.4 s of CPU work</p>
+											<div class="ws-diag-q" role="group" aria-label="Scoring: waiting or computing?">
+												<button type="button" class="ws-btn is-ghost" data-pick="waiting">Waiting</button>
+												<button type="button" class="ws-btn is-ghost" data-pick="computing">Computing</button>
+											</div>
+											<p class="ws-feedback" aria-live="polite"></p>
+										</div>
+									</div>
+								</div>
+
+								<p>That one comparison decides the fix:</p>
+								<ul>
+									<li><strong>Waiting</strong> (websites, files, databases): the script sits idle until an answer comes. Do the waiting side by side, with <strong>threads</strong>.</li>
+									<li><strong>Computing</strong> (parsing, scoring, maths): the processor is busy the whole time. Use more processor cores at once, with <strong>processes</strong>.</li>
+								</ul>
+
+								<hr class="major" />
+
+								<h2 id="threads">2. Waiting: threads help, up to a point</h2>
+								<p>Fetching is waiting, so the fix is threads. A <strong>thread</strong> is one line of work inside your running script. The slow script has just one: it asks for a board, waits for the answer, and only then asks for the next. With several threads, one can wait for its board while the others send their requests.</p>
+								<p>But more isn't always better: real sites limit how much you may ask at once. The lab's fake server serves 10 requests at a time and answers the rest with <em>429 Too Many Requests</em>, like a real site would.</p>
+
+								<div class="ws-widget" id="ws-fetch" aria-labelledby="ws-fetch-h">
+									<span class="ws-eyebrow">Run it</span>
+									<h3 id="ws-fetch-h">Fetch 40 job boards</h3>
+									<p class="ws-lead">Pick a number of threads and press Run. Each row is one thread, each bar one board it waited for. Played at double speed.</p>
+									<div class="ws-controls">
+										<span class="ws-flabel" id="ws-workers-l">Threads</span>
+										<div class="ws-seg" role="group" aria-labelledby="ws-workers-l">
+											<button type="button" data-workers="1" aria-pressed="true">1</button>
+											<button type="button" data-workers="8" aria-pressed="false">8</button>
+											<button type="button" data-workers="50" aria-pressed="false">50</button>
+										</div>
+										<button type="button" class="ws-btn" id="ws-fetch-run">Run</button>
+										<button type="button" class="ws-btn is-ghost" id="ws-fetch-skip" disabled>Skip to the end</button>
+									</div>
+									<div class="ws-tl">
+										<div class="ws-tl-head">
+											<span class="ws-tl-clock" id="ws-fetch-clock">0.0 s</span>
+											<span class="ws-tl-count" id="ws-fetch-count">0 of 40 boards</span>
+										</div>
+										<div class="ws-lanes" id="ws-lanes" aria-hidden="true"><div class="ws-playhead" id="ws-playhead"></div></div>
+										<div class="ws-axis" aria-hidden="true"><span style="left:0">0 s</span><span style="left:23.81%">5 s</span><span style="left:47.62%">10 s</span><span style="left:71.43%">15 s</span><span style="left:95.24%">20 s</span></div>
+										<div class="ws-legend" aria-hidden="true"><span><i class="ws-key"></i>waiting for a board</span><span><i class="ws-key is-refused"></i>refused: 429 Too Many Requests</span></div>
+									</div>
+									<p class="ws-result" id="ws-fetch-result" aria-live="polite">Measured on my laptop: 1 thread took 20.2 s, 8 threads 2.9 s, and 50 threads 0.7 s, with 30 of the 40 boards refused.</p>
+									<div class="ws-code">
+										<span class="ws-eyebrow">The code that changed</span>
+										<pre id="ws-fetch-code"><code><span class="ln-dim"># step1_slow.py</span>
+for board in boards:
+    fetched.append(fetch_board(board["id"]))</code></pre>
+									</div>
+								</div>
+
+								<p>With 8 threads, the waiting overlaps, and 20 seconds become 3. With 50, the run is even quicker and three quarters of the data is missing. A script that skips the refused boards without saying so looks fine and gives you wrong results. Some real sites will also block you for a while.</p>
+								<p>In the code under the timeline, you set the number of threads with <code>max_workers</code>. That's because threads that take their tasks from a list like this are called <strong>workers</strong>: each one takes the next board, fetches it, and comes back for another. The group of workers is a <strong>pool</strong>, so <code>ThreadPoolExecutor(max_workers=8)</code> is a pool of 8 threads. Those are the threads, workers and pools your assistant talked about at the start of this page.</p>
+								<p>The fixed version does four things your assistant often leaves out: <strong>a modest number of workers</strong>, <strong>waiting as long as the site asks</strong> (its <code>Retry-After</code> header) before trying again, <strong>one place that saves</strong> the results, and <strong>sorting</strong>, because results come back in the order they finish.</p>
+
+								<div class="ws-aside">
+									<p class="ws-tag" role="heading" aria-level="3">&gt;_ Where more threads stop helping</p>
+									<p>Threads overlap the <em>waiting</em>, not the Python work. Reading and parsing each answer needs Python's lock, the GIL (more on it in the next section), so that part takes turns, one thread at a time. However many threads you add, a script can't get faster than its total Python work.</p>
+									<p>In a test on my laptop, 40 boards that each wait half a second took 0.5 s with 40 threads. With 0.05 s of parsing per board, 2 s in total, 40 threads took 2.4 s. In the lab's fetching, that floor is only 0.1 s, so the site's limit stops you first. A script that parses big pages can hit the floor sooner. That's why the stopwatch comes back after every change: once CPU time is close to the clock time, more threads won't help.</p>
+								</div>
+
+								<hr class="major" />
+
+								<h2 id="processes">3. Computing: processes help, threads don't</h2>
+								<p>Fetching is fast now. Scoring still takes 7.4 seconds: every posting's words get compared with ten keywords, allowing close spellings. That's computing, but after the fetching result, threads are tempting anyway. The race below scores the same 1,000 postings three ways: one at a time, with 8 threads, and with <strong>processes</strong>, separate copies of Python that run at the same time on different processor cores.</p>
+
+								<div class="ws-widget" id="ws-race" aria-labelledby="ws-race-h">
+									<span class="ws-eyebrow">Run it</span>
+									<h3 id="ws-race-h">Score 1,000 postings, three ways</h3>
+									<div class="ws-race">
+										<div class="ws-runner" data-runner="alone">
+											<div class="ws-runner-top"><span class="ws-runner-name">One at a time</span><span class="ws-runner-time">7.5 s</span></div>
+											<div class="ws-track"><div class="ws-fill"></div></div>
+											<div class="ws-chips" aria-hidden="true"></div>
+										</div>
+										<div class="ws-runner" data-runner="threads">
+											<div class="ws-runner-top"><span class="ws-runner-name">8 threads</span><span class="ws-runner-time">7.5 s</span></div>
+											<div class="ws-track"><div class="ws-fill"></div></div>
+											<div class="ws-chips" aria-hidden="true"></div>
+										</div>
+										<div class="ws-runner" data-runner="processes">
+											<div class="ws-runner-top"><span class="ws-runner-name">Processes, one per core</span><span class="ws-runner-time">1.4 s</span></div>
+											<div class="ws-track"><div class="ws-fill"></div></div>
+											<div class="ws-chips" aria-hidden="true"></div>
+										</div>
+									</div>
+									<div class="ws-controls" style="margin-top:1em">
+										<button type="button" class="ws-btn" id="ws-race-run">Run</button>
+									</div>
+									<p class="ws-result" id="ws-race-result" aria-live="polite">Measured on my laptop (10 cores): one at a time 7.5 s, 8 threads 7.5 s, processes 1.4 s.</p>
+								</div>
+
+								<p>Eight threads, and no gain, because standard Python lets only one thread run Python code at a time. This is due to a lock called the GIL. This lock is like a permission that a thread has to acquire for computing. And there is only one. A waiting thread lets go of that permission to hand it over to another thread while it is idle. This way waiting overlaps nicely. A computing thread never waits, so the threads take turns.</p>
+								<p>Each process is its own copy of Python with its own lock, so processes really do work side by side. The code looks almost the same as before. Only the workers change: <code>ProcessPoolExecutor()</code> is a pool whose workers are processes, by default one per processor core.</p>
+								<p>Processes cost something too: each one takes a moment to start, and the data has to be copied over. For a job that only takes a second or two, processes can make things actually slower. Make sure to measure.</p>
+
+								<div class="ws-aside">
+									<p class="ws-tag" role="heading" aria-level="3">&gt;_ One line your assistant must not forget</p>
+									<p>On Mac and Windows, a new process starts by running your file again from the top. If the top of the file starts processes, every worker tries to start its own, and the script crashes with <code>BrokenProcessPool</code>. Everything that starts processes belongs under <code>if __name__ == "__main__":</code>. The lesson's step 5c shows the crash on purpose.</p>
+								</div>
+
+								<hr class="major" />
+
+								<h2 id="break">4. The bug that says nothing</h2>
+								<p>Fetching and scoring are fast now, and the full lesson then breaks that fast version on purpose, with three typical mistakes that each pass a quick test. You've seen two already, too many threads (section 2) and the missing guard (section 3), and the third is the quietest.</p>
+								<p>A common way to "save as you go": every worker opens the results file, adds its board and writes the file back. Each worker does the right thing on its own. Together they lose data, and there's no error message.</p>
+								<p>The fix is to split the jobs: workers only fetch and hand their boards back, and the main script writes the file once, at the end. Step through <em>Each worker saves</em> to watch a board disappear, then switch to <em>Save once at the end</em>.</p>
+
+								<div class="ws-widget" id="ws-save" aria-labelledby="ws-save-h">
+									<span class="ws-eyebrow">Step through it</span>
+									<h3 id="ws-save-h">Two workers, one file</h3>
+									<div class="ws-controls">
+										<div class="ws-seg" role="group" aria-label="How the workers save">
+											<button type="button" data-save="naive" aria-pressed="true">Each worker saves</button>
+											<button type="button" data-save="fixed" aria-pressed="false">Save once at the end</button>
+										</div>
+									</div>
+									<table class="ws-save-table" data-save-table="naive">
+										<thead><tr><th scope="col"></th><th scope="col">What happens</th><th scope="col">results.json</th></tr></thead>
+										<tbody>
+											<tr><td>1</td><td>The file already holds board b01.</td><td>b01</td></tr>
+											<tr><td>2</td><td><b>Worker A</b> fetched b02. It reads the file: b01.</td><td>b01</td></tr>
+											<tr><td>3</td><td><b>Worker B</b> fetched b03. It reads the file at the same moment: b01.</td><td>b01</td></tr>
+											<tr><td>4</td><td><b>Worker A</b> adds b02 to its copy and writes the file.</td><td>b01, b02</td></tr>
+											<tr class="is-loss"><td>5</td><td><b>Worker B</b> adds b03 to <em>its</em> copy, which never had b02, and writes the file.</td><td>b01, <span class="ws-gone">b02</span> b03</td></tr>
+										</tbody>
+									</table>
+									<table class="ws-save-table" data-save-table="fixed">
+										<thead><tr><th scope="col"></th><th scope="col">What happens</th><th scope="col">results.json</th></tr></thead>
+										<tbody>
+											<tr><td>1</td><td><b>Workers A, B and C</b> only fetch. Each hands its board back.</td><td>(not written yet)</td></tr>
+											<tr><td>2</td><td>The <b>main script</b> collects b01, b02 and b03 as they arrive.</td><td>(not written yet)</td></tr>
+											<tr><td>3</td><td>The main script sorts them and writes the file once.</td><td><span class="ws-ok">b01, b02, b03</span></td></tr>
+										</tbody>
+									</table>
+									<div class="ws-controls" style="margin:1em 0 0">
+										<button type="button" class="ws-btn is-ghost" id="ws-save-back" hidden>Back</button>
+										<button type="button" class="ws-btn" id="ws-save-next" hidden>Next</button>
+									</div>
+									<p class="ws-save-note" id="ws-save-note" aria-live="polite"></p>
+								</div>
+
+								<p>In the lab, 8 workers saving as they go lose 17 of the 40 boards, different ones on every run, and every worker reports success. That's why the lesson ends every change with a check that all 40 boards and all 1,000 postings are still there.</p>
+
+								<hr class="major" />
+
+								<h2 id="assistant">5. Ask your assistant, then review</h2>
+								<p>The point isn't to write parallel code by hand. It's to ask for the right thing and to recognise when the answer is wrong. The lesson closes with a prompt that gets you a better first answer, and an eleven-question checklist for reading the code that comes back.</p>
+
+								<div class="ws-widget ws-prompt" id="ws-prompt" aria-labelledby="ws-prompt-h">
+									<span class="ws-eyebrow">Copy it</span>
+									<h3 id="ws-prompt-h">A better "make it faster" prompt</h3>
+									<pre id="ws-prompt-text">My Python script is too slow. Before you change anything:
+
+1. Tell me which part is slow, and whether it's slow because it's WAITING
+   (network, disk, other programs) or COMPUTING (the processor is busy).
+   Explain how you can tell from the numbers below.
+2. Then suggest the smallest change that helps, using concurrent.futures:
+   threads for waiting, processes for computing.
+
+Rules for the new code:
+- A fixed, small number of workers, and say why you picked that number.
+- If each request also needs heavy Python work (parsing), tell me where
+  more threads stop helping, and what to do about that part.
+- If a website answers 429 Too Many Requests, wait as long as its
+  Retry-After header says, retry a few times, then report the failure.
+- Workers must not write to the same file, list or dict. Collect the
+  results and save once at the end, or explain the lock you use.
+- Don't rely on results arriving in order.
+- Anything that starts processes goes inside if __name__ == "__main__":
+- Tell me how to check the results are the same as before, and how to
+  measure the speed-up fairly.
+
+My script:
+[paste it here]
+
+What my stopwatch printed:
+[paste the clock time and CPU time here]</pre>
+									<div class="ws-controls" style="margin:0.8em 0 0">
+										<button type="button" class="ws-btn" id="ws-prompt-copy" hidden>Copy prompt</button>
+										<span class="ws-copied" id="ws-prompt-copied" aria-live="polite"></span>
+									</div>
+								</div>
+
+								<p>Then check two things yourself, in this order: is it still right, and is it really faster? The lesson's benchmark runs each version three times and compares the middle result, because one fast run proves nothing. On my laptop:</p>
+								<pre class="ws-term"><code>step1_slow.py               median 27.9 s
+step3_threads.py            median 10.8 s    2.6x as fast
+step4b_score_processes.py   median  4.4 s    6.3x as fast</code></pre>
+
+								<hr class="major" />
+
+								<h2 id="run">Run the whole lesson</h2>
+								<div class="ws-aside">
+									<p class="ws-tag" role="heading" aria-level="3">&gt;_ Coming soon</p>
+									<p>The lesson's repo isn't public yet. This preview shows what's in it, and the link will appear here as soon as the repo is published.</p>
+								</div>
+								<p>The lesson is a small repo: eight step scripts, the fake server, a stopwatch, a results check, a benchmark, the checklist, and tests. It uses Python 3.9 or newer and nothing else. No internet after the download, no accounts, no cost.</p>
+								<pre class="ws-term"><code>git clone [link coming soon]
+cd why-is-my-script-so-slow
+python3 step1_slow.py</code></pre>
+								<p>You'll go through: measure the slow script, tell waiting from computing, threads for fetching, threads against processes for scoring, three ways to break it on purpose (too many workers, two workers and one file, no guard), and the review with your assistant.</p>
+
+								<hr class="major" />
+
+								<section id="design-notes">
+									<h2>Designer's notes</h2>
+									<h3>What learners should leave with</h3>
+									<p>After the lesson, someone can:</p>
+									<ul>
+										<li>tell whether a slow script is waiting or computing, by comparing clock time with CPU time;</li>
+										<li>pick threads for waiting and processes for computing, explain why threads don't speed up computing on standard Python, and see where adding threads stops helping;</li>
+										<li>spot three ways parallel code goes wrong: asking a site too much at once, workers overwriting each other's saves, and processes that crash without the guard;</li>
+										<li>compare two versions fairly: several runs, the median, and a check that the results are still right;</li>
+										<li>ask an AI assistant for a faster version, and review what comes back.</li>
+									</ul>
+									<h3>Who it's for</h3>
+									<p>Vibe coders: people who build working tools with an AI coding assistant, without programming training. They can run a script and roughly read it. What they need isn't to write parallel code by hand, but to know what to ask for, and to check that it worked and broke nothing.</p>
+									<h3>The problem</h3>
+									<p>"Make it faster" is one of the most common requests people send to a coding assistant, and parallel code is one of the easiest places for confident-looking answers to go wrong quietly. The usual tutorials teach the syntax. The expensive mistakes are elsewhere: picking the wrong kind of worker, getting blocked by a site, losing data without an error, and declaring victory after one lucky run.</p>
+									<h3>The design choices</h3>
+									<ul>
+										<li><strong>Close to real life:</strong> The first thing learners do is measure, and the first question is "waiting or computing?", just as they would with their real-life project: diagnosis and then the solution.</li>
+										<li><strong>Two solutions to teach the core competency: making a smart choice.</strong> My radar's slow part was waiting, which threads fix. Many tutorials teach only the computing half, which needs processes. Putting both in one script lets learners experience both in comparison and see their strengths and weaknesses, so they can pick one or the other in the future.</li>
+										<li><strong>Break it on purpose:</strong> Each of the three mistakes runs fine in a quick test, which is exactly why an assistant's code can contain them. Seeing them fail on your own laptop beats reading a warning.</li>
+										<li><strong>A fake server on the learner's own machine:</strong> Real job boards change, block, and shouldn't be hammered by a classroom. The fake one is the same for everyone, runs offline, and has a limit you can hit on purpose, so it creates a controlled and reliable environment for learning.</li>
+										<li><strong>This page is a preview, and not a simulation pretending to be real.</strong> Python in the browser has no real threads or processes, so the page replays timings I measured instead. The fetch timeline is drawn from the lab's own delays, and matches the measured runs.</li>
+									</ul>
+									<h3>Honesty note</h3>
+									<p>The timings on this page come from runs on my M4 Mac on 4 December 2026. Yours will differ; the pattern won't. The radar's old run time is from memory, not a measurement.</p>
+								</section>
+
+							</div>
+
+							<script>
+							(function () {
+								"use strict";
+								var root = document.getElementById("ws-module");
+								if (!root) return;
+								var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+								var SPEED = 2; // play timelines at double speed
+
+								/* ---------- 1. Waiting or computing? ---------- */
+								var EXPLAIN = {
+									waiting: "The processor worked for 0.1 of 20.2 seconds. The rest of the time, the script sat idle until each board answered.",
+									computing: "The processor worked for all 7.4 seconds. Nothing to wait for: the script was busy the whole time."
+								};
+								Array.prototype.forEach.call(root.querySelectorAll(".ws-diag-row"), function (row) {
+									var answer = row.getAttribute("data-answer");
+									var fb = row.querySelector(".ws-feedback");
+									Array.prototype.forEach.call(row.querySelectorAll("[data-pick]"), function (btn) {
+										btn.addEventListener("click", function () {
+											var pick = btn.getAttribute("data-pick");
+											Array.prototype.forEach.call(row.querySelectorAll("[data-pick]"), function (b) { b.classList.remove("is-right", "is-wrong"); });
+											var right = pick === answer;
+											btn.classList.add(right ? "is-right" : "is-wrong");
+											fb.className = "ws-feedback" + (right ? "" : " is-wrong");
+											fb.innerHTML = (right ? "<b>Yes, mostly " + answer + ".</b> " : "<b>Not quite: it's mostly " + answer + ".</b> ") + EXPLAIN[answer];
+										});
+									});
+								});
+
+								/* ---------- 2. Fetch timeline ----------
+								   The same rules as the lab: board i takes DELAYS[i % 3] seconds, plus about 0.01 s per request.
+								   The server serves 10 requests at once and refuses the rest. With this model, 1 worker takes 20.2 s,
+								   8 workers 2.9 s and 50 workers 0.7 s, which is what I measured. */
+								var DELAYS = [0.3, 0.5, 0.7], N = 40, OVERHEAD = 0.01, LIMIT = 10, AXIS = 21;
+								var CODE = {
+									1: '<span class="ln-dim"># step1_slow.py</span>\nfor board in boards:\n    fetched.append(fetch_board(board["id"]))',
+									8: '<span class="ln-dim"># step3_threads.py</span>\n<span class="ln-new">with ThreadPoolExecutor(max_workers=8) as pool:</span>\n<span class="ln-new">    futures = [pool.submit(fetch_politely, b["id"]) for b in boards]</span>\n<span class="ln-new">    for future in as_completed(futures):</span>   <span class="ln-dim"># in the order they finish</span>\n        fetched.append(future.result())\n<span class="ln-new">fetched.sort(key=lambda b: b["id"])</span>       <span class="ln-dim"># back in a fixed order</span>',
+									50: '<span class="ln-dim"># step5a_too_many_workers.py</span>\nwith ThreadPoolExecutor(<span class="ln-bad">max_workers=50</span>) as pool:\n    futures = [pool.submit(<span class="ln-bad">fetch_board</span>, b["id"]) for b in boards]\n    <span class="ln-dim"># fetch_board, not fetch_politely: no waiting, no retry</span>'
+								};
+								function plan(workers) {
+									var bars = [], lanes = Math.min(workers, N), i;
+									if (workers > LIMIT) {
+										for (i = 0; i < N; i++) {
+											if (i < LIMIT) bars.push({ lane: i, start: 0, end: DELAYS[i % 3] + OVERHEAD, ok: true });
+											else bars.push({ lane: i, start: 0, end: 0.06, ok: false });
+										}
+									} else {
+										var free = [];
+										for (i = 0; i < workers; i++) free.push(0);
+										for (i = 0; i < N; i++) {
+											var l = 0;
+											for (var k = 1; k < workers; k++) if (free[k] < free[l] - 1e-9) l = k;
+											var start = free[l], end = start + DELAYS[i % 3] + OVERHEAD;
+											bars.push({ lane: l, start: start, end: end, ok: true });
+											free[l] = end;
+										}
+									}
+									var total = 0;
+									bars.forEach(function (b) { if (b.end > total) total = b.end; });
+									return { lanes: lanes, bars: bars, total: total };
+								}
+
+								var lanesEl = document.getElementById("ws-lanes");
+								var playhead = document.getElementById("ws-playhead");
+								var clockEl = document.getElementById("ws-fetch-clock");
+								var countEl = document.getElementById("ws-fetch-count");
+								var resultEl = document.getElementById("ws-fetch-result");
+								var codeEl = document.getElementById("ws-fetch-code");
+								var runBtn = document.getElementById("ws-fetch-run");
+								var skipBtn = document.getElementById("ws-fetch-skip");
+								var workers = 1, current = null, raf = null;
+
+								function build() {
+									current = plan(workers);
+									Array.prototype.slice.call(lanesEl.querySelectorAll(".ws-lane")).forEach(function (n) { n.remove(); });
+									var laneEls = [];
+									for (var i = 0; i < current.lanes; i++) {
+										var lane = document.createElement("div");
+										lane.className = "ws-lane";
+										lanesEl.insertBefore(lane, playhead);
+										laneEls.push(lane);
+									}
+									current.bars.forEach(function (b, idx) {
+										var bar = document.createElement("div");
+										bar.className = "ws-bar" + (b.ok ? "" : " is-refused"); // one colour per meaning; a white edge separates neighbours
+										bar.style.left = (b.start / AXIS * 100) + "%";
+										laneEls[b.lane].appendChild(bar);
+										b.el = bar;
+									});
+									codeEl.innerHTML = "<code>" + CODE[workers] + "</code>";
+									draw(0);
+								}
+								function draw(t) {
+									var done = 0, refused = 0;
+									current.bars.forEach(function (b) {
+										var shown = Math.max(0, Math.min(t, b.end) - b.start);
+										b.el.style.width = (shown / AXIS * 100) + "%";
+										b.el.style.visibility = t > b.start ? "visible" : "hidden";
+										if (t >= b.end) { if (b.ok) done++; else refused++; }
+									});
+									clockEl.textContent = t.toFixed(1) + " s";
+									countEl.textContent = done + " of 40 boards" + (refused ? " · " + refused + " refused" : "");
+									playhead.style.left = (t / AXIS * 100) + "%";
+									playhead.style.opacity = t > 0 && t < current.total ? 1 : 0;
+									return { done: done, refused: refused };
+								}
+								function finish() {
+									if (raf) cancelAnimationFrame(raf);
+									raf = null;
+									var r = draw(current.total);
+									clockEl.textContent = current.total.toFixed(1) + " s";
+									runBtn.disabled = false;
+									skipBtn.disabled = true;
+									var msg;
+									if (workers === 1) msg = "<b>20.2 s, all 40 boards.</b> One board at a time, and the script spends almost all of it waiting.";
+									else if (workers === 8) msg = "<b>2.9 s, all 40 boards.</b> Eight boards are waited for at the same time. Same answers, a seventh of the time.";
+									else msg = "<b class=\"is-bad\">0.7 s, but only " + r.done + " of 40 boards.</b> The server serves 10 at once and refused " + r.refused + " with 429 Too Many Requests. Fast, and wrong.";
+									resultEl.innerHTML = msg;
+								}
+								function run() {
+									build();
+									resultEl.textContent = "";
+									if (reduceMotion) { finish(); return; }
+									runBtn.disabled = true;
+									skipBtn.disabled = false;
+									var t0 = null;
+									function frame(ts) {
+										if (t0 === null) t0 = ts;
+										var t = (ts - t0) / 1000 * SPEED;
+										if (t >= current.total) { finish(); return; }
+										draw(t);
+										raf = requestAnimationFrame(frame);
+									}
+									raf = requestAnimationFrame(frame);
+								}
+								Array.prototype.forEach.call(root.querySelectorAll("[data-workers]"), function (btn) {
+									btn.addEventListener("click", function () {
+										if (raf) { cancelAnimationFrame(raf); raf = null; }
+										workers = parseInt(btn.getAttribute("data-workers"), 10);
+										Array.prototype.forEach.call(root.querySelectorAll("[data-workers]"), function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+										runBtn.disabled = false;
+										skipBtn.disabled = true;
+										resultEl.textContent = "Press Run.";
+										build();
+									});
+								});
+								runBtn.addEventListener("click", run);
+								skipBtn.addEventListener("click", finish);
+								build();
+
+								/* ---------- 3. Scoring race (measured: 7.5 s, 7.5 s, 1.4 s; 10 cores) ---------- */
+								var RUNNERS = {
+									alone: { seconds: 7.5, chips: 1, label: "1 thread running Python" },
+									threads: { seconds: 7.5, chips: 8, label: "8 threads, only one runs Python at a time" },
+									processes: { seconds: 1.4, chips: 10, label: "10 processes, all running at once" }
+								};
+								var racing = false;
+								var raceBtn = document.getElementById("ws-race-run");
+								var raceResult = document.getElementById("ws-race-result");
+								var runnerEls = {};
+								Array.prototype.forEach.call(root.querySelectorAll(".ws-runner"), function (el) {
+									var key = el.getAttribute("data-runner"), spec = RUNNERS[key];
+									var chipsEl = el.querySelector(".ws-chips");
+									var chips = [];
+									for (var i = 0; i < spec.chips; i++) {
+										var c = document.createElement("span");
+										c.className = "ws-chip";
+										chipsEl.appendChild(c);
+										chips.push(c);
+									}
+									var lab = document.createElement("span");
+									lab.className = "ws-chips-label";
+									lab.textContent = spec.label;
+									chipsEl.appendChild(lab);
+									runnerEls[key] = { fill: el.querySelector(".ws-fill"), time: el.querySelector(".ws-runner-time"), chips: chips, spec: spec };
+									el.querySelector(".ws-runner-time").textContent = "";
+								});
+								function paintRace(t) {
+									Object.keys(runnerEls).forEach(function (key) {
+										var r = runnerEls[key], s = r.spec.seconds, p = Math.min(1, t / s), running = t < s;
+										r.fill.style.width = (p * 100) + "%";
+										r.time.textContent = (running ? t : s).toFixed(1) + " s";
+										r.chips.forEach(function (c, i) {
+											var on = running && (key === "threads" ? i === Math.floor(t * 12) % r.chips.length : true);
+											c.classList.toggle("is-on", on);
+										});
+									});
+								}
+								function raceDone() {
+									racing = false;
+									raceBtn.disabled = false;
+									paintRace(99);
+									raceResult.innerHTML = "<b>Processes win: 1.4 s against 7.5 s.</b> The 8 threads gained nothing, because only one of them can run Python at a time.";
+								}
+								raceBtn.addEventListener("click", function () {
+									if (racing) return;
+									raceResult.textContent = "";
+									if (reduceMotion) { raceDone(); return; }
+									racing = true;
+									raceBtn.disabled = true;
+									var t0 = null;
+									function frame(ts) {
+										if (t0 === null) t0 = ts;
+										var t = (ts - t0) / 1000 * SPEED;
+										if (t >= 7.5) { raceDone(); return; }
+										paintRace(t);
+										requestAnimationFrame(frame);
+									}
+									requestAnimationFrame(frame);
+								});
+
+								/* ---------- 4. Two workers, one file ---------- */
+								var NOTES = {
+									naive: [
+										"Start: one board is already saved.",
+										"Worker A reads the file to add its board.",
+										"Worker B reads too, before A has written. Both copies say only b01.",
+										"A writes b01 and b02. So far, so good.",
+										"B writes its copy: b01 and b03. Board b02 is gone. No error, no warning."
+									],
+									fixed: [
+										"Workers only fetch. Nobody touches the file yet.",
+										"Results arrive in whatever order the boards finish.",
+										"One write, from one place: nothing can be overwritten."
+									]
+								};
+								var mode = "naive", step = 0;
+								var nextBtn = document.getElementById("ws-save-next");
+								var backBtn = document.getElementById("ws-save-back");
+								var saveNote = document.getElementById("ws-save-note");
+								function rows() { return root.querySelectorAll('[data-save-table="' + mode + '"] tbody tr'); }
+								function paintSave() {
+									Array.prototype.forEach.call(root.querySelectorAll("[data-save-table]"), function (t) { t.hidden = t.getAttribute("data-save-table") !== mode; });
+									var rs = rows();
+									Array.prototype.forEach.call(rs, function (r, i) {
+										r.hidden = i > step;
+										r.classList.toggle("is-now", i === step);
+									});
+									backBtn.disabled = step === 0;
+									nextBtn.disabled = step === rs.length - 1;
+									saveNote.textContent = NOTES[mode][step];
+								}
+								nextBtn.hidden = false;
+								backBtn.hidden = false;
+								nextBtn.addEventListener("click", function () { step++; paintSave(); });
+								backBtn.addEventListener("click", function () { step--; paintSave(); });
+								Array.prototype.forEach.call(root.querySelectorAll("[data-save]"), function (btn) {
+									btn.addEventListener("click", function () {
+										mode = btn.getAttribute("data-save");
+										step = 0;
+										Array.prototype.forEach.call(root.querySelectorAll("[data-save]"), function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+										paintSave();
+									});
+								});
+								paintSave();
+
+								/* ---------- 5. Copy the prompt ---------- */
+								var copyBtn = document.getElementById("ws-prompt-copy");
+								var copied = document.getElementById("ws-prompt-copied");
+								var promptText = document.getElementById("ws-prompt-text");
+								if (navigator.clipboard && window.isSecureContext) {
+									copyBtn.hidden = false;
+									copyBtn.addEventListener("click", function () {
+										navigator.clipboard.writeText(promptText.textContent).then(function () {
+											copied.textContent = "Copied.";
+										}, function () {
+											copied.textContent = "Couldn't copy. Select the text above instead.";
+										});
+									});
+								}
+							})();
+							</script>
+							<!-- ============ WHY IS MY SCRIPT SO SLOW END ============ -->
+
+						</div>
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="copyright">
+								<li>&copy; Brigitta Buzinszki. All rights reserved</li><li><a href="privacy.html">Privacy</a></li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

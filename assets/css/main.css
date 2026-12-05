@@ -3492,13 +3492,13 @@ input, select, textarea {
 			font-size: 1.1em;
 		}
 
-		.portfolio-section .section-header + .tiles {
+		.portfolio-section :is(.section-header, .tier-header) + .tiles {
 			margin-top: -2.5em;
 		}
 
 	@media screen and (max-width: 1280px) {
 
-		.portfolio-section .section-header + .tiles {
+		.portfolio-section :is(.section-header, .tier-header) + .tiles {
 			margin-top: -1.25em;
 		}
 
@@ -3506,7 +3506,7 @@ input, select, textarea {
 
 	@media screen and (max-width: 980px) {
 
-		.portfolio-section .section-header + .tiles {
+		.portfolio-section :is(.section-header, .tier-header) + .tiles {
 			margin-top: -2.5em;
 		}
 
@@ -3530,7 +3530,7 @@ input, select, textarea {
 				font-size: 1.5em;
 			}
 
-			.portfolio-section .section-header + .tiles {
+			.portfolio-section :is(.section-header, .tier-header) + .tiles {
 				margin-top: -1.25em;
 			}
 
@@ -3538,17 +3538,17 @@ input, select, textarea {
 
 	@media screen and (max-width: 480px) {
 
-		.portfolio-section .section-header + .tiles {
+		.portfolio-section :is(.section-header, .tier-header) + .tiles {
 			margin-top: 0;
 		}
 
 	}
 
 /* Tiles: accessibility (WCAG 2.2 AA).
-   Titles are h3 under the section h2; keyboard focus shows the description like hover does;
+   Titles are h3 under the section h2 (h4 under a tier h3 in Try It Yourself); keyboard focus shows the description like hover does;
    a white focus ring; no zoom or fade for visitors who ask for reduced motion. */
 
-	.tiles article > a h3 {
+	.tiles article > a :is(h3, h4) {
 		margin: 0;
 		font-size: 1.1em;
 	}
@@ -3597,6 +3597,33 @@ input, select, textarea {
 
 	}
 
+/* Try It Yourself tiers (index.html): one section, split by what the learner needs to bring.
+   Each tier: h3 label and a one-line "what you need", then its own tile grid (tile titles are h4). */
+
+	.portfolio-section .tier + .tier {
+		margin-top: 4em;
+	}
+
+	.portfolio-section .tier-header {
+		margin: 0 0 1.5em 0;
+	}
+
+		.portfolio-section .tier-title {
+			margin: 0 0 0.35em 0;
+		}
+
+		.portfolio-section .tier-line {
+			margin: 0;
+		}
+
+	@media screen and (max-width: 736px) {
+
+		.portfolio-section .tier + .tier {
+			margin-top: 3em;
+		}
+
+	}
+
 /* Menu: section entries with their pages as an indented sub-list. */
 
 	#menu > .inner > ul > li > ul {
@@ -3613,6 +3640,21 @@ input, select, textarea {
 				padding: 0.4em 0;
 				font-size: 0.9em;
 			}
+
+			/* Group label inside a sub-list (Try It Yourself tiers). White at 78% keeps 4.5:1 on the menu grey. */
+			#menu > .inner > ul > li > ul > li.menu-group {
+				padding: 1.1em 0 0.25em 0;
+				font-size: 0.65em;
+				font-weight: 700;
+				line-height: 1.5;
+				letter-spacing: 0.25em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.78);
+			}
+
+				#menu > .inner > ul > li > ul > li.menu-group:first-child {
+					padding-top: 0.6em;
+				}
 
 /* Case-study pages: lead sentence, at-a-glance fact box, back/next links. */
 

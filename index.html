@@ -70,6 +70,9 @@
 							<li>
 								<a href="index.html#try-it">Try It Yourself</a>
 								<ul>
+									<li class="menu-group">Hands-on with code</li>
+									<li><a href="why-is-my-script-so-slow.html">Why Is My Script So Slow?</a></li>
+									<li class="menu-group">No code needed</li>
 									<li><a href="agents-course.html">Working with AI Agents</a></li>
 									<li><a href="ai-recruiting-scenario.html">AI in Recruiting: Two Countries</a></li>
 									<li><a href="sell-this-banana.html">Sell this Banana</a></li>
@@ -142,7 +145,7 @@
 									}
 									/* Smaller tiles: tighter type in two columns, and one column below 600px so the always-visible text fits */
 									@media screen and (max-width: 736px) {
-										.tiles article > a h3 { letter-spacing: 0.2em; }
+										.tiles article > a :is(h3, h4) { letter-spacing: 0.2em; }
 										.tiles article > a .tile-label { margin-bottom: 0.75em; letter-spacing: 0.15em; }
 										.tiles article > a .content p { font-size: 0.85em; }
 									}
@@ -448,93 +451,119 @@
 								<header class="section-header">
 									<span class="section-number">02</span>
 									<h2 class="section-title">Try It Yourself</h2>
-									<p class="section-subtitle">Learn by doing: interactive pieces you can play in a few minutes</p>
+									<p class="section-subtitle">Learn by doing: interactive pieces, with or without code</p>
 								</header>
-								<div class="tiles">
-									<article class="style8">
-										<span class="image">
-											<img src="images/tile-agents-course.jpg" alt="" />
-										</span>
-										<a href="agents-course.html">
-											<span class="tile-label">Course &middot; 45 min</span>
-											<h3>Working with AI Agents</h3>
-											<div class="content">
-												<p>Four of five modules live: follow an AI agent’s first week at work, and build your own.</p>
-											</div>
-										</a>
-									</article>
-									<article class="style3">
-										<span class="image">
-											<img src="images/tile-ai-recruiting.jpg" alt="" />
-										</span>
-										<a href="ai-recruiting-scenario.html">
-											<span class="tile-label">Branching scenario &middot; 20 min</span>
-											<h3>Same Tool, Two Countries</h3>
-											<div class="content">
-												<p>Take an AI recruiting tool from São Paulo to Stuttgart. Does it actually work for us? Is it legal?</p>
-											</div>
-										</a>
-									</article>
-									<article class="style2">
-										<span class="image">
-											<img src="images/tile-sell-this-banana.jpg" alt="" />
-										</span>
-										<a href="sell-this-banana.html">
-											<span class="tile-label">Game &middot; 10 min</span>
-											<h3>Sell this Banana</h3>
-											<div class="content">
-												<p>A pixel-art sales game, a two-level demo: sell a banana, then use the same skill back at the office.</p>
-											</div>
-										</a>
-									</article>
-									<article class="style4">
-										<span class="image">
-											<img src="images/tile-inference.jpg" alt="" />
-										</span>
-										<a href="inference-exercise.html">
-											<span class="tile-label">Exercise &middot; 8 min</span>
-											<h3>Inference</h3>
-											<div class="content">
-												<p>Predict, pick and sample tokens like an LLM, and see why a fluent answer can still be false.</p>
-											</div>
-										</a>
-									</article>
-									<article class="style7">
-										<span class="image">
-											<img src="images/tile-rag.jpg" alt="" />
-										</span>
-										<a href="rag-exercise.html">
-											<span class="tile-label">Exercise &middot; 5 min</span>
-											<h3>Grounding AI with RAG</h3>
-											<div class="content">
-												<p>See how an AI chatbot's answer changes with RAG, and learn to check its sources.</p>
-											</div>
-										</a>
-									</article>
-									<article class="style6">
-										<span class="image">
-											<img src="images/tile-malicious-agents.jpg" alt="" />
-										</span>
-										<a href="maliciousagents.html">
-											<span class="tile-label">Explainer &middot; 10 min</span>
-											<h3>ARTEX: When Security Agents Change Sides</h3>
-											<div class="content">
-												<p>How a security-testing framework built on AI agents ended up in real attacks, and what actually protects a company.</p>
-											</div>
-										</a>
-									</article>
-									<article class="style1">
-										<span class="image">
-											<img src="images/tile-eu-ai-act.jpg" alt="" />
-										</span>
-										<a href="eu-ai-act-high-risk.html">
-											<span class="tile-label">Branching scenario &middot; 20 min</span>
-											<h3>EU AI Act: High Risk Applications</h3>
-											<div class="content">
-												<p>Decide whether an AI system counts as high-risk under the EU AI Act.</p>
-											</div>
-										</a>
-									</article>
+								<div class="tier" id="with-code">
+									<header class="tier-header">
+										<h3 class="tier-title">Hands-on with code</h3>
+										<p class="tier-line">On your own laptop, with Python. For people who build with AI assistants.</p>
+									</header>
+									<div class="tiles">
+										<article class="style5">
+											<span class="image">
+												<img src="images/tile-why-is-my-script-so-slow.jpg" alt="" />
+											</span>
+											<a href="why-is-my-script-so-slow.html">
+												<span class="tile-label">Code-along &middot; 45 min</span>
+												<h4>Why Is My Script So Slow?</h4>
+												<div class="content">
+													<p>Your AI-built script works, but it’s slow. Find out why, pick the right fix, and check what your assistant changed.</p>
+												</div>
+											</a>
+										</article>
+									</div>
+								</div>
+								<div class="tier" id="no-code">
+									<header class="tier-header">
+										<h3 class="tier-title">No code needed</h3>
+										<p class="tier-line">In your browser, nothing to install. For anyone who works with AI.</p>
+									</header>
+									<div class="tiles">
+										<article class="style8">
+											<span class="image">
+												<img src="images/tile-agents-course.jpg" alt="" />
+											</span>
+											<a href="agents-course.html">
+												<span class="tile-label">Course &middot; 45 min</span>
+												<h4>Working with AI Agents</h4>
+												<div class="content">
+													<p>Four of five modules live: follow an AI agent’s first week at work, and build your own.</p>
+												</div>
+											</a>
+										</article>
+										<article class="style3">
+											<span class="image">
+												<img src="images/tile-ai-recruiting.jpg" alt="" />
+											</span>
+											<a href="ai-recruiting-scenario.html">
+												<span class="tile-label">Branching scenario &middot; 20 min</span>
+												<h4>Same Tool, Two Countries</h4>
+												<div class="content">
+													<p>Take an AI recruiting tool from São Paulo to Stuttgart. Does it actually work for us? Is it legal?</p>
+												</div>
+											</a>
+										</article>
+										<article class="style2">
+											<span class="image">
+												<img src="images/tile-sell-this-banana.jpg" alt="" />
+											</span>
+											<a href="sell-this-banana.html">
+												<span class="tile-label">Game &middot; 10 min</span>
+												<h4>Sell this Banana</h4>
+												<div class="content">
+													<p>A pixel-art sales game, a two-level demo: sell a banana, then use the same skill back at the office.</p>
+												</div>
+											</a>
+										</article>
+										<article class="style4">
+											<span class="image">
+												<img src="images/tile-inference.jpg" alt="" />
+											</span>
+											<a href="inference-exercise.html">
+												<span class="tile-label">Exercise &middot; 8 min</span>
+												<h4>Inference</h4>
+												<div class="content">
+													<p>Predict, pick and sample tokens like an LLM, and see why a fluent answer can still be false.</p>
+												</div>
+											</a>
+										</article>
+										<article class="style7">
+											<span class="image">
+												<img src="images/tile-rag.jpg" alt="" />
+											</span>
+											<a href="rag-exercise.html">
+												<span class="tile-label">Exercise &middot; 5 min</span>
+												<h4>Grounding AI with RAG</h4>
+												<div class="content">
+													<p>See how an AI chatbot's answer changes with RAG, and learn to check its sources.</p>
+												</div>
+											</a>
+										</article>
+										<article class="style6">
+											<span class="image">
+												<img src="images/tile-malicious-agents.jpg" alt="" />
+											</span>
+											<a href="maliciousagents.html">
+												<span class="tile-label">Explainer &middot; 10 min</span>
+												<h4>ARTEX: When Security Agents Change Sides</h4>
+												<div class="content">
+													<p>How a security-testing framework built on AI agents ended up in real attacks, and what actually protects a company.</p>
+												</div>
+											</a>
+										</article>
+										<article class="style1">
+											<span class="image">
+												<img src="images/tile-eu-ai-act.jpg" alt="" />
+											</span>
+											<a href="eu-ai-act-high-risk.html">
+												<span class="tile-label">Branching scenario &middot; 20 min</span>
+												<h4>EU AI Act: High Risk Applications</h4>
+												<div class="content">
+													<p>Decide whether an AI system counts as high-risk under the EU AI Act.</p>
+												</div>
+											</a>
+										</article>
+									</div>
 								</div>
 							</section>
 							<!-- Field-Tested Frameworks -->
