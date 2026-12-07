@@ -309,7 +309,7 @@
 								<p>Your assistant either goes ahead and does "make it faster", or it gives you some options for making it faster, and they're full of words like <em>threads</em>, <em>pools</em> and <em>workers</em>. Now it wants you to decide which approach to take.</p>
 								<p>But you have no idea how to decide on the approach, or how to check whether the architecture that was built was the right choice. Is your script now actually faster? Did anything break in the process?</p>
 								<p>This page is a five-minute preview of a hands-on lesson that will help you evaluate your situation and make that decision.</p>
-								<p>It's for people who build with AI assistants but might not be fluent in reading or writing code. The full lesson is a small repo you run on your laptop, in about 45 minutes, with nothing to install and nothing to pay.</p>
+								<p>It's for people who build with AI assistants but might not be fluent in reading or writing code. The full lesson is a <a href="#run">small repo</a> you run on your laptop, in about 45 minutes, with nothing to install and nothing to pay.</p>
 
 								<hr class="major" />
 
@@ -547,11 +547,12 @@ step4b_score_processes.py   median  4.4 s    6.3x as fast</code></pre>
 
 								<h2 id="run">Run the whole lesson</h2>
 								<div class="ws-aside">
-									<p class="ws-tag" role="heading" aria-level="3">&gt;_ Coming soon</p>
-									<p>The lesson's repo isn't public yet. This preview shows what's in it, and the link will appear here as soon as the repo is published.</p>
+									<p class="ws-tag" role="heading" aria-level="3">&gt;_ Get the lesson</p>
+									<p>Everything is on GitHub: <a href="https://github.com/bribuzinszki/why-is-my-script-so-slow">github.com/bribuzinszki/why-is-my-script-so-slow</a>. Click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>, and unzip it. The README walks you through every step from there.</p>
 								</div>
 								<p>The lesson is a small repo: eight step scripts, the fake server, a stopwatch, a results check, a benchmark, the checklist, and tests. It uses Python 3.9 or newer and nothing else. No internet after the download, no accounts, no cost.</p>
-								<pre class="ws-term"><code>git clone [link coming soon]
+								<p>If you use git, you can clone it instead and start right away:</p>
+								<pre class="ws-term"><code>git clone https://github.com/bribuzinszki/why-is-my-script-so-slow.git
 cd why-is-my-script-so-slow
 python3 step1_slow.py</code></pre>
 								<p>You'll go through: measure the slow script, tell waiting from computing, threads for fetching, threads against processes for scoring, three ways to break it on purpose (too many workers, two workers and one file, no guard), and the review with your assistant.</p>
