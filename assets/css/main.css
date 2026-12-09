@@ -3641,21 +3641,6 @@ input, select, textarea {
 				font-size: 0.9em;
 			}
 
-			/* Group label inside a sub-list (Try It Yourself tiers). White at 78% keeps 4.5:1 on the menu grey. */
-			#menu > .inner > ul > li > ul > li.menu-group {
-				padding: 1.1em 0 0.25em 0;
-				font-size: 0.65em;
-				font-weight: 700;
-				line-height: 1.5;
-				letter-spacing: 0.25em;
-				text-transform: uppercase;
-				color: rgba(255, 255, 255, 0.78);
-			}
-
-				#menu > .inner > ul > li > ul > li.menu-group:first-child {
-					padding-top: 0.6em;
-				}
-
 /* Case-study pages: lead sentence, at-a-glance fact box, back/next links. */
 
 	.cs-lead {
